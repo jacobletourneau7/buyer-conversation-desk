@@ -172,6 +172,9 @@ section{padding:80px 0}
 .nform{display:grid;gap:8px}
 .nform label{font-weight:600;font-size:14px;color:#e9d5ff;margin-top:8px}
 .nform input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(216,180,254,.3);border-radius:12px;padding:13px 14px}
+.nform select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(216,180,254,.3);border-radius:12px;padding:13px 14px}
+.nform select option{color:#1a1028;background:#fff}
+.nform select:focus{outline:none;border-color:#d8b4fe;box-shadow:0 0 0 3px rgba(192,132,252,.3)}
 .nform input::placeholder{color:#8f83b8}
 .nform input:focus{outline:none;border-color:#d8b4fe;box-shadow:0 0 0 3px rgba(192,132,252,.3)}
 .fbtns{display:grid;gap:10px;margin-top:16px}
@@ -292,6 +295,15 @@ section{padding:80px 0}
 <input id="f-buyer" name="buyer" type="text" autocomplete="off" placeholder="e.g. YouTube creators and coaches">
 <label for="f-handle">Your X handle</label>
 <input id="f-handle" name="handle" type="text" autocomplete="off" placeholder="@yourhandle">
+<label for="f-heard">How did you hear about us?</label>
+<select id="f-heard" name="heard">
+<option value="">Choose one</option>
+<option>X post</option>
+<option>X reply or DM</option>
+<option>Pinned post</option>
+<option>Someone referred me</option>
+<option>Other</option>
+</select>
 <div class="fbtns">
 <button type="button" class="btn" id="send-email">Send by email</button>
 <button type="button" class="btn ghost" id="send-dm">Send as X DM</button>
@@ -336,16 +348,15 @@ section{padding:80px 0}
 <div style="text-align:center"><span class="eyebrow">Price</span>
 <h2>One price. <span class="grad">Once, not monthly.</span></h2></div>
 <div class="glass price">
-<div class="amt grad">$197</div>
-<p class="then">founding price for the first 25 clients, then $297. Once, not monthly.</p>
+<div class="amt grad">$197 USD</div>
+<p class="then">founding price for the first 25 clients, then $297 USD. Once, not monthly.</p>
 <ul>
 <li>Free Buyer Check first. No payment until you say yes.</li>
 <li>The 30-in-10 Guarantee: 30 real buyers found and replies drafted in 10 weekdays, or your fee back</li>
-<li>Plus a 14-day any-reason refund</li>
 <li>All in writing, no calls</li>
 </ul>
 <a class="btn" href="#niche-check">Get my free Buyer Check</a>
-<p class="pnote">At the guarantee minimum of 30 verified buyers, $197 works out to about $6.60 each. That's arithmetic, not a promise of sales.</p>
+<p class="pnote">At the guarantee minimum of 30 verified buyers, $197 USD works out to about $6.60 each. That's arithmetic, not a promise of sales.</p>
 </div>
 <div class="glass compare need">
 <h3>What you'll need on top <small>(paid to Grok, not to us)</small></h3>
@@ -369,9 +380,7 @@ section{padding:80px 0}
 <span class="eyebrow">The 30-in-10 Guarantee</span>
 <h2>30 real buyers found, with replies drafted for you, in your first 10 weekdays, <span class="grad">or your fee back in full.</span></h2>
 <p class="gdef"><b>One buyer = one post.</b> Each counts when it is a real person who publicly asked for what you sell in the last 48 hours, in your region and language, with a reply drafted for you in your digest. We guarantee the finding and the drafting. We don't guarantee replies, clients or sales.</p>
-<p class="gsub">Plus a 14-day refund for any reason.</p>
 <div class="gfine">
-<p>Any-reason refund: reply &lsquo;refund&rsquo; within 14 days of delivery. One refund per person or business, and we turn off your setup link.</p>
 <p>&ldquo;Delivery&rdquo; means the day your bot goes live. Conditions for the 30-in-10 Guarantee: you add the bot and connect X within 7 days of delivery and keep the digests running.</p>
 </div>
 </div>
@@ -403,7 +412,7 @@ section{padding:80px 0}
   var RID="1329544282697588737";
   function v(id){return (document.getElementById(id).value||"").trim();}
   function msg(){
-    return "Niche check\n\nWhat I sell: "+v("f-sell")+"\nWho my buyer is: "+v("f-buyer")+"\nMy X handle: "+v("f-handle");
+    return "Niche check\n\nWhat I sell: "+v("f-sell")+"\nWho my buyer is: "+v("f-buyer")+"\nMy X handle: "+v("f-handle")+"\nHow did you hear about us: "+v("f-heard");
   }
   var note=document.getElementById("fnote");
   document.getElementById("send-email").addEventListener("click",function(){
