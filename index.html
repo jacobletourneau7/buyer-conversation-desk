@@ -212,22 +212,265 @@ section{padding:80px 0}
 .gdef b{color:var(--ink)}
 .checks li{line-height:1.45}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+</style>
+<!-- BCD analytics: GA4 + Microsoft Clarity + X Pixel + events + UTM capture (draft, not published) -->
+<script>
+(function () {
+  "use strict";
+  // IDs. Clarity stays a placeholder until its project exists; a placeholder ID is never loaded.
+  var GA_ID = "G-31081GTQYJ";
+  var CLARITY_ID = "CLARITY_PROJECT_ID";
+  // X Pixel (ads account 18ce55yupxs): PageView tag rmyst (event 16frnt), Buyer Check click tag rmysu (event 16frnu).
+  var X_PIXEL_PAGEVIEW = "rmyst";
+  var X_PIXEL_BUYER_CHECK = "rmysu";
+  var STORE_KEY = "bcd_attribution";
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+  function isPlaceholder(id) {
+    return !id || /XXXX|PROJECT_ID|MEASUREMENT_ID|PLACEHOLDER/i.test(id);
+  }
+  function privacySignal() {
+    try {
+      if (navigator.globalPrivacyControl === true) return true;
+      var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      if (dnt === "1" || dnt === "yes") return true;
+    } catch (e) {}
+    return false;
+  }
+  var optedOut = privacySignal();
+  var gaOn = !optedOut && !isPlaceholder(GA_ID) && /^G-[A-Z0-9]+$/i.test(GA_ID);
+  var clarityOn = !optedOut && !isPlaceholder(CLARITY_ID) && /^[a-z0-9]{6,20}$/i.test(CLARITY_ID);
+  var xOn = !optedOut && !isPlaceholder(X_PIXEL_PAGEVIEW) && /^[a-z0-9]{3,12}$/i.test(X_PIXEL_PAGEVIEW);
+
+  // X Pixel: load oct.js async; queue pixel calls until it has loaded.
+  var xQueue = [], xLoaded = false;
+  function xFire(pid) {
+    if (!xOn || isPlaceholder(pid)) return;
+    if (xLoaded && window.twttr && window.twttr.conversion && typeof window.twttr.conversion.trackPid === "function") {
+      try { window.twttr.conversion.trackPid(pid, { tw_sale_amount: 0, tw_order_quantity: 0 }); } catch (e) {}
+    } else if (!xLoaded) {
+      xQueue.push(pid);
+    }
+  }
+  if (xOn) {
+    var xs = document.createElement("script");
+    xs.async = true;
+    xs.src = "https://platform.twitter.com/oct.js";
+    xs.onload = function () {
+      xLoaded = true;
+      var q = xQueue; xQueue = [];
+      q.forEach(xFire);
+    };
+    xs.onerror = function () { xLoaded = true; xQueue = []; };
+    (document.head || document.documentElement).appendChild(xs);
+    xFire(X_PIXEL_PAGEVIEW);
+  }
+
+  // dataLayer stub so event calls are always safe, even with no tags loaded.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  if (typeof window.gtag !== "function") window.gtag = gtag;
+
+  function loadScript(src) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = src;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  if (gaOn) {
+    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID));
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+  }
+  if (clarityOn) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    loadScript("https://www.clarity.ms/tag/" + encodeURIComponent(CLARITY_ID));
+  }
+
+  // ---- Attribution (first-party, sessionStorage; kept even with DNT because it never leaves the visitor's browser
+  //      except inside the email/DM the visitor chooses to send) ----
+  function readStore() {
+    try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+  }
+  function writeStore(o) {
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function captureAttribution() {
+    var stored = readStore() || {};
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
+    var hasUtm = false, incoming = {};
+    UTM_KEYS.forEach(function (k) {
+      var v = q.get(k);
+      if (v) { incoming[k] = String(v).slice(0, 100); hasUtm = true; }
+    });
+    if (hasUtm) {
+      // A newly tagged link wins (last tagged touch in this session).
+      UTM_KEYS.forEach(function (k) { delete stored[k]; });
+      for (var k in incoming) stored[k] = incoming[k];
+    }
+    if (!stored.landing_page) stored.landing_page = location.pathname + location.search;
+    if (stored.referrer === undefined) {
+      var ref = document.referrer || "";
+      try { if (ref && new URL(ref).host === location.host) ref = ""; } catch (e) {}
+      stored.referrer = ref.slice(0, 300);
+    }
+    writeStore(stored);
+    return stored;
+  }
+  var attr = captureAttribution();
+
+  function sourceLabel(a) {
+    var parts = [];
+    UTM_KEYS.forEach(function (k) { if (a[k]) parts.push(k + "=" + a[k]); });
+    if (!parts.length && a.referrer) {
+      var host = a.referrer;
+      try { host = new URL(a.referrer).host; } catch (e) {}
+      parts.push("referrer=" + host);
+    }
+    return parts.join(" ");
+  }
+
+  // Public API used by the Buyer Check form script at the bottom of the page.
+  window.BCD = window.BCD || {};
+  window.BCD.attribution = function () { return readStore() || attr || {}; };
+  window.BCD.sourceLabel = function () { return sourceLabel(window.BCD.attribution()); };
+  window.BCD.tracking = { ga: gaOn, clarity: clarityOn, xPixel: xOn, optedOut: optedOut };
+
+  function clarityCall() {
+    if (!clarityOn || typeof window.clarity !== "function") return;
+    try { window.clarity.apply(null, arguments); } catch (e) {}
+  }
+  function track(name, params) {
+    if (optedOut) return;
+    params = params || {};
+    var a = window.BCD.attribution();
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+      if (a[k] && params[k] === undefined) params[k] = a[k];
+    });
+    try { window.gtag("event", name, params); } catch (e) {}
+    clarityCall("event", name);
+    Object.keys(params).forEach(function (k) {
+      if (typeof params[k] === "string" || typeof params[k] === "number") clarityCall("set", k, String(params[k]));
+    });
+  }
+  window.BCD.track = track;
+
+  // Tag the Clarity session with the landing source once.
+  (function () {
+    var a = window.BCD.attribution();
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (a[k]) clarityCall("set", k, a[k]); });
+  })();
+
+  function hostOf(href) {
+    try { return new URL(href, location.href).hostname.toLowerCase(); } catch (e) { return ""; }
+  }
+  function hostIs(host, domain) { return host === domain || host.slice(-(domain.length + 1)) === "." + domain; }
+
+  function onClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest("a[href], button, [data-bcd-event]");
+    if (!el) return;
+    var explicit = el.getAttribute("data-bcd-event");
+    var href = el.getAttribute("href") || "";
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+
+    // Buyer Check CTAs (in-page links to the form) and the form's send buttons.
+    if (explicit === "click_buyer_check" || (href === "#niche-check")) {
+      track("click_buyer_check", { cta_location: el.getAttribute("data-bcd-cta") || "unknown", link_text: text });
+      xFire(X_PIXEL_BUYER_CHECK);
+      return;
+    }
+    if (explicit === "buyer_check_send") {
+      track("buyer_check_send", { method: el.getAttribute("data-bcd-method") || "unknown", source_label: window.BCD.sourceLabel() || "(none)" });
+      xFire(X_PIXEL_BUYER_CHECK);
+      return;
+    }
+    if (!href) return;
+    var host = hostOf(href);
+    if (explicit === "click_pay_stripe" || hostIs(host, "buy.stripe.com")) {
+      track("click_pay_stripe", { link_url: href.slice(0, 200) });
+    } else if (explicit === "click_wise" || hostIs(host, "wise.com")) {
+      track("click_wise", { link_url: href.slice(0, 200) });
+    } else if (/^mailto:/i.test(href)) {
+      track("email_click", { link_url: href.split("?")[0] });
+    } else if (hostIs(host, "x.com") || hostIs(host, "twitter.com")) {
+      if (/\/messages\//.test(href)) track("outbound_x_dm", { link_url: href.split("?")[0] });
+      else track("outbound_x", { link_url: href.slice(0, 200) });
+    } else if (host && host !== location.host && /^https?:/i.test(href)) {
+      track("outbound_click", { link_url: href.slice(0, 200), link_domain: host });
+    }
+  }
+  document.addEventListener("click", onClick, true);
+  // Middle-click / open in new tab
+  document.addEventListener("auxclick", function (e) { if (e.button === 1) onClick(e); }, true);
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  ready(function () {
+    // FAQ opens (details toggle does not bubble, so listen in capture phase).
+    document.addEventListener("toggle", function (e) {
+      var d = e.target;
+      if (!d || d.tagName !== "DETAILS" || !d.open) return;
+      var s = d.querySelector("summary");
+      var label = d.getAttribute("data-bcd-faq") || (s ? s.textContent : "").replace(/\s+/g, " ").trim().slice(0, 100);
+      track("faq_open", { faq_item: label });
+    }, true);
+
+    // Scroll depth 25/50/75/90, once each per page load.
+    var marks = [25, 50, 75, 90], hit = {};
+    var ticking = false;
+    function checkScroll() {
+      ticking = false;
+      var doc = document.documentElement;
+      var total = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      var seen = (window.scrollY || doc.scrollTop || 0) + window.innerHeight;
+      var pct = total > 0 ? Math.min(100, (seen / total) * 100) : 0;
+      marks.forEach(function (m) {
+        if (!hit[m] && pct >= m) { hit[m] = true; track("scroll_depth", { percent_scrolled: m }); }
+      });
+      if (marks.every(function (m) { return hit[m]; })) window.removeEventListener("scroll", onScroll);
+    }
+    function onScroll() { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(checkScroll); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    checkScroll();
+
+    // section_view once per major section.
+    var sections = document.querySelectorAll("[data-bcd-section]");
+    if ("IntersectionObserver" in window && sections.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var name = en.target.getAttribute("data-bcd-section");
+          io.unobserve(en.target);
+          track("section_view", { section_name: name });
+        });
+      }, { threshold: 0, rootMargin: "0px 0px -40% 0px" });
+      for (var i = 0; i < sections.length; i++) io.observe(sections[i]);
+    }
+  });
+})();
+</script>
+</head>
 <body>
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 4h12a6 6 0 0 1 0 12H9l-4 4v-4H3z"/></svg></span>Buyer Conversation Desk</a>
-<a class="btn sm pill-link" href="#niche-check">Free Buyer Check</a>
+<a class="btn sm pill-link" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="nav">Free Buyer Check</a>
 </header>
 
 <main id="top">
-<div class="hero">
+<div class="hero" data-bcd-section="hero">
 <div class="hero-a">
 <span class="pill eyebrow-pill"><i></i>Daily buyer finds and drafted replies for people who sell on X</span>
 <h1>Your buyers are <span class="grad">already posting.</span></h1>
 <p class="lead">Every weekday, your own Grok Bot finds <b>at least 3 real people on X</b> already asking for what you sell, and drafts the reply that starts the conversation. You approve it in about 10 minutes. We guarantee <b>30 real buyers found, with replies drafted for you, in your first 10 weekdays</b>, or your fee back.</p>
 <div class="cta-row">
-<a class="btn" href="#niche-check">Get my free Buyer Check</a>
+<a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="hero">Get my free Buyer Check</a>
 <span class="fine">Free. No payment until your niche passes. You'll need your own Grok Premium plan ($30 a month, paid to Grok), which Grok Bot runs on.</span>
 </div>
 </div>
@@ -245,7 +488,7 @@ section{padding:80px 0}
 </div>
 </div>
 
-<section id="proof">
+<section id="proof" data-bcd-section="proof">
 <span class="eyebrow">Proof</span>
 <h2>This is what a morning digest looks like.</h2>
 <p class="sub">We ran a real search on X for one niche: people hiring a video editor. In 24 hours it found <b>8 real buyers</b>. Names and photos are blurred, the posts and times are real.</p>
@@ -267,21 +510,21 @@ section{padding:80px 0}
 <p class="mt">That method is built into your bot: a useful reply first, a soft offer last.</p>
 </figure>
 </div>
-<div class="cta-mid"><a class="btn" href="#niche-check">Get my free Buyer Check</a></div>
+<div class="cta-mid"><a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="proof">Get my free Buyer Check</a></div>
 </section>
 
-<section id="about" class="about-sec">
+<section id="about" class="about-sec" data-bcd-section="about">
 <div class="glass about">
 <img src="assets/jacob-profile.jpg" width="400" height="400" alt="Jacob Letourneau, founder of Buyer Conversation Desk">
 <div>
 <span class="eyebrow">About Jacob</span>
-<p>I'm Jacob. I started in 2020 as a DM appointment setter, worked my way up to VP of Sales, and today I'm co-founder of a sales company, Closers Blueprint. Starting real conversations with buyers on social media is what I've done every day for years. <a href="https://www.linkedin.com/in/jacob-letourneau/" target="_blank" rel="noopener">See my LinkedIn</a>.</p>
+<p>I'm Jacob. I started in 2020 as a DM appointment setter, worked my way up to VP of Sales, and today I'm co-founder of a sales company, Closers Blueprint. Starting real conversations with buyers on social media is what I've done every day for years. <a href="https://www.linkedin.com/in/jacob-letourneau/" data-bcd-event="outbound_click" target="_blank" rel="noopener">See my LinkedIn</a>.</p>
 <p>Buyer Conversation Desk does that part for you, without the cold spam. I've also built a 110K+ following across social media.</p>
 </div>
 </div>
 </section>
 
-<section id="niche-check" class="check-sec">
+<section id="niche-check" class="check-sec" data-bcd-section="buyer_check_form">
 <div class="glass check">
 <div class="check-copy">
 <span class="eyebrow">Free Buyer Check</span>
@@ -306,16 +549,16 @@ section{padding:80px 0}
 <option>Other</option>
 </select>
 <div class="fbtns">
-<button type="button" class="btn" id="send-email">Send by email</button>
-<button type="button" class="btn ghost" id="send-dm">Send as X DM</button>
+<button type="button" class="btn" id="send-email" data-bcd-event="buyer_check_send" data-bcd-method="email">Send by email</button>
+<button type="button" class="btn ghost" id="send-dm" data-bcd-event="buyer_check_send" data-bcd-method="x_dm">Send as X DM</button>
 </div>
 <p class="fnote" id="fnote" aria-live="polite">Opens your email app or X with your answers filled in. Nothing is sent until you press send.</p>
-<noscript><p class="fnote">Buttons need JavaScript. Email <a href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check">jacobletourneau7@gmail.com</a> or DM <a href="https://x.com/BuyerConvoDesk">@BuyerConvoDesk</a> on X instead.</p></noscript>
+<noscript><p class="fnote">Buttons need JavaScript. Email <a href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check" data-bcd-event="email_click">jacobletourneau7@gmail.com</a> or DM <a href="https://x.com/BuyerConvoDesk" data-bcd-event="outbound_x">@BuyerConvoDesk</a> on X instead.</p></noscript>
 </form>
 </div>
 </section>
 
-<section id="how">
+<section id="how" data-bcd-section="how">
 <span class="eyebrow">What happens next</span>
 <h2>Three steps.</h2>
 <div class="grid three">
@@ -323,11 +566,11 @@ section{padding:80px 0}
 <div class="glass card"><div class="num">2</div><h3>Get your Buyer Check</h3><p>Within 1 business day, by email: 3 real buyer posts from your niche, plus the price. If X doesn't have enough real buyers for you, we say so and you owe nothing.</p></div>
 <div class="glass card"><div class="num">3</div><h3>Say yes, then it's live</h3><p>Pay once and answer 5 quick questions by email. Usually live the next business day after your answers. Always within 3 business days. Then your digest arrives every weekday.</p></div>
 </div>
-<div class="cta-mid left"><a class="btn" href="#niche-check">Get my free Buyer Check</a></div>
+<div class="cta-mid left"><a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="how">Get my free Buyer Check</a></div>
 <p class="steps-more"><b>What you'll need:</b> your own Grok Premium plan ($30 a month, paid to Grok), which Grok Bot runs on, and your own X account. You approve every reply before it goes out.</p>
 </section>
 
-<section id="get">
+<section id="get" data-bcd-section="what_you_get">
 <span class="eyebrow">What you get</span>
 <h2>Everything to start real conversations.</h2>
 <div class="grid two-col">
@@ -345,7 +588,7 @@ section{padding:80px 0}
 </ul></div>
 </section>
 
-<section id="pricing">
+<section id="pricing" data-bcd-section="pricing">
 <div style="text-align:center"><span class="eyebrow">Price</span>
 <h2>One price. <span class="grad">Once, not monthly.</span></h2></div>
 <div class="glass price">
@@ -355,7 +598,7 @@ section{padding:80px 0}
 <li>Free Buyer Check first. No payment until you say yes.</li>
 <li>The 30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back</li>
 </ul>
-<a class="btn" href="#niche-check">Get my free Buyer Check</a>
+<a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="pricing">Get my free Buyer Check</a>
 <p class="pnote">At the guarantee minimum of 30 verified buyers, $197 USD works out to about $6.60 each. That's arithmetic, not a promise of sales.</p>
 </div>
 <div class="glass compare need">
@@ -375,7 +618,7 @@ section{padding:80px 0}
 </div>
 </section>
 
-<section id="guarantee">
+<section id="guarantee" data-bcd-section="guarantee">
 <div class="glass gbox">
 <span class="eyebrow">The 30-in-10 Guarantee</span>
 <h2>30 real buyers found, with replies drafted for you, in your first 10 weekdays, <span class="grad">or your fee back in full.</span></h2>
@@ -386,16 +629,16 @@ section{padding:80px 0}
 </div>
 </section>
 
-<section id="faq">
+<section id="faq" data-bcd-section="faq">
 <span class="eyebrow">Questions</span>
 <h2>Straight answers.</h2>
 <div class="faq">
-<details><summary>Is this spam? Will X ban me?</summary><p>Nothing is sent automatically. Your bot only finds public posts and drafts replies. You read every reply, edit it and send it yourself. Replies give a useful answer first and keep any offer soft. We can't promise what X does, but the Safe-Reply Rules follow X's automation rules: one reply per person, no copy and paste, no link in a first reply, at most 8 replies a day, DMs only after they answer.</p></details>
-<details><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>It's a bot inside your own Grok account that we set up for your niche. It finds the buyer posts and drafts the replies. You need your own Grok Premium plan ($30 a month, paid to Grok), and you connect your own X account yourself.</p></details>
-<details><summary>Do I need to give you my password?</summary><p>Never. You add the setup to your own Grok account and connect your own X account yourself.</p></details>
-<details><summary>Who is it for? Does it get me clients?</summary><p>For you if you're a solo service pro who sells to people on X, in a niche where buyers post public requests, such as photo, video and event work. We check first, and we say no when X doesn't have enough buyers.</p><p>We find real buyers and draft your replies. Turning those conversations into clients depends on your offer and your follow-up.</p><p>Not for you if you want us to post for you, want guaranteed clients or income, or won't use your own Grok Premium plan. Crypto, trading, adult, gambling and health-claim offers are not accepted.</p></details>
-<details><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free Buyer Check.</p></details>
-<details><summary>Who does the work?</summary><p>An AI assistant (Grok Bot) runs the Buyer Check and the setup for Jacob's business. Jacob built the method.</p></details>
+<details data-bcd-faq="spam"><summary>Is this spam? Will X ban me?</summary><p>Nothing is sent automatically. Your bot only finds public posts and drafts replies. You read every reply, edit it and send it yourself. Replies give a useful answer first and keep any offer soft. We can't promise what X does, but the Safe-Reply Rules follow X's automation rules: one reply per person, no copy and paste, no link in a first reply, at most 8 replies a day, DMs only after they answer.</p></details>
+<details data-bcd-faq="own_grok_bot"><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>It's a bot inside your own Grok account that we set up for your niche. It finds the buyer posts and drafts the replies. You need your own Grok Premium plan ($30 a month, paid to Grok), and you connect your own X account yourself.</p></details>
+<details data-bcd-faq="password"><summary>Do I need to give you my password?</summary><p>Never. You add the setup to your own Grok account and connect your own X account yourself.</p></details>
+<details data-bcd-faq="who_is_it_for"><summary>Who is it for? Does it get me clients?</summary><p>For you if you're a solo service pro who sells to people on X, in a niche where buyers post public requests, such as photo, video and event work. We check first, and we say no when X doesn't have enough buyers.</p><p>We find real buyers and draft your replies. Turning those conversations into clients depends on your offer and your follow-up.</p><p>Not for you if you want us to post for you, want guaranteed clients or income, or won't use your own Grok Premium plan. Crypto, trading, adult, gambling and health-claim offers are not accepted.</p></details>
+<details data-bcd-faq="diy"><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free Buyer Check.</p></details>
+<details data-bcd-faq="who_does_the_work"><summary>Who does the work?</summary><p>An AI assistant (Grok Bot) runs the Buyer Check and the setup for Jacob's business. Jacob built the method.</p></details>
 </div>
 </section>
 
@@ -404,9 +647,9 @@ section{padding:80px 0}
 <footer>
 <p>Jacob Letourneau, Buyer Conversation Desk, Toronto, Ontario, Canada, jacobletourneau7@gmail.com.</p>
 <p>Independent service, not affiliated with or endorsed by X Corp. or xAI. Grok and X are trademarks of their owners. We promise buyers found and replies drafted, not sales or income.</p>
-<details class="terms" id="terms"><summary>Terms and privacy (short version)</summary>
+<details class="terms" id="terms" data-bcd-faq="terms_privacy"><summary>Terms and privacy (short version)</summary>
 <p><b>Terms.</b> One-time fee in USD, paid before setup. The only refund is the 30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back (conditions above). To claim the 30-in-10 Guarantee, reply &ldquo;refund&rdquo; with your digests within 14 days after your 10th weekday. A valid claim is refunded in full to the original payment method within 5 business days. We guarantee buyers found and replies drafted, not replies, clients, sales or income. Your bot runs on your own Grok and X accounts; you approve and send every reply yourself and are responsible for following X's rules. Grok Premium is paid to Grok, not to us. We can't control changes X or Grok make to their products; if a change stops your digests, we fix the setup.</p>
-<p id="privacy"><b>Privacy.</b> We only collect what you send us: your name, email, X handle, what you sell and the intake answers. We use it to run your Buyer Check and setup, and to email you about your service. Payments are processed by Stripe (or Wise if you choose it); we never see or store your full card details. We share your information only with the services we need to run your service (Stripe or Wise for payment, Google for email) and never sell it. We never ask for passwords, keep your information in password-protected accounts with access limited to us, and keep it only as long as we need it for your service and our records. Email us to see or delete your information.</p>
+<p id="privacy"><b>Privacy.</b> Apart from the site analytics below, we only collect what you send us: your name, email, X handle, what you sell and the intake answers. We use it to run your Buyer Check and setup, and to email you about your service. Payments are processed by Stripe (or Wise if you choose it); we never see or store your full card details. We share your information only with the services we need to run your service (Stripe or Wise for payment, Google for email) and never sell it. We never ask for passwords, keep your information in password-protected accounts with access limited to us, and keep it only as long as we need it for your service and our records. Email us to see or delete your information. We use Google Analytics, Microsoft Clarity and the X Pixel to understand how visitors use this site, such as pages viewed, clicks and scrolls, and to see which posts and ads bring visitors. These tools do not collect your name or payment details through the site, and we never sell this data. If your browser sends a Do Not Track or Global Privacy Control signal, we do not load them.</p>
 </details>
 </footer>
 </div>
@@ -418,12 +661,16 @@ section{padding:80px 0}
   function msg(){
     return "Niche check\n\nWhat I sell: "+v("f-sell")+"\nWho my buyer is: "+v("f-buyer")+"\nMy X handle: "+v("f-handle")+"\nHow did you hear about us: "+v("f-heard");
   }
+  function src(){
+    try { if (window.BCD && window.BCD.sourceLabel) { var s = window.BCD.sourceLabel(); if (s) return "\nSite source: " + s; } } catch (e) {}
+    return "";
+  }
   var note=document.getElementById("fnote");
   document.getElementById("send-email").addEventListener("click",function(){
-    window.location.href="mailto:jacobletourneau7@gmail.com?subject="+encodeURIComponent("Niche check")+"&body="+encodeURIComponent(msg());
+    window.location.href="mailto:jacobletourneau7@gmail.com?subject="+encodeURIComponent("Niche check")+"&body="+encodeURIComponent(msg()+src());
   });
   document.getElementById("send-dm").addEventListener("click",function(){
-    window.open("https://x.com/messages/compose?recipient_id="+RID+"&text="+encodeURIComponent(msg()),"_blank","noopener");
+    window.open("https://x.com/messages/compose?recipient_id="+RID+"&text="+encodeURIComponent(msg()+src()),"_blank","noopener");
   });
   document.getElementById("nform").addEventListener("submit",function(e){e.preventDefault();});
 })();
