@@ -56,7 +56,7 @@ h1{font-size:clamp(2.5rem,10.5vw,4.9rem);line-height:1.02;letter-spacing:-.035em
 .mock-f{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .mock-f i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;flex:none}
 .cap{font-size:12px;color:var(--dim);text-align:center;margin-top:12px}
-section{padding:64px 0;position:relative}
+section{padding:48px 0;position:relative}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d8b4fe;margin-bottom:12px}
 h2{font-size:clamp(1.9rem,6.6vw,3rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin-bottom:14px}
 .sub{color:var(--mute);font-size:1.05rem;max-width:40em}
@@ -197,13 +197,23 @@ section{padding:80px 0}
 .gfine{margin:22px auto 0;max-width:760px;text-align:left;color:var(--dim);font-size:13.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 .gfine p+p{margin-top:8px}
 @media(min-width:720px){.gbox{padding:52px 44px}}
+
+.pnote{margin-top:16px;font-size:13px;color:var(--dim);line-height:1.55;max-width:460px;margin-left:auto;margin-right:auto}
+.compare{max-width:640px;margin:18px auto 0;padding:22px 24px}
+.compare h3{font-size:1.05rem;margin-bottom:10px}
+.compare h3 small{font-weight:500;color:var(--dim);font-size:12.5px;margin-left:6px}
+.compare ul{list-style:none;display:grid;gap:10px;color:var(--mute);font-size:14.5px}
+.compare b{color:var(--ink)}
+.gdef{max-width:640px;margin:0 auto 14px;color:var(--mute);font-size:1rem}
+.gdef b{color:var(--ink)}
+.checks li{line-height:1.45}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 4h12a6 6 0 0 1 0 12H9l-4 4v-4H3z"/></svg></span>Buyer Conversation Desk</a>
-<a class="btn sm pill-link" href="#niche-check">Check my niche, free</a>
+<a class="btn sm pill-link" href="#niche-check">Free Buyer Check</a>
 </header>
 
 <main id="top">
@@ -211,15 +221,14 @@ section{padding:80px 0}
 <div class="hero-a">
 <span class="pill eyebrow-pill"><i></i>Daily buyer finds and drafted replies for people who sell on X</span>
 <h1>Your buyers are <span class="grad">already posting.</span></h1>
-<p class="lead">Every weekday, your own Grok Bot finds <b>at least 3 real people on X</b> who are already asking for what you sell, and drafts a reply that starts the conversation. About 10 minutes a day. If you don't get 30 buyer conversations in your first 10 weekdays, you get your fee back.</p>
+<p class="lead">Every weekday, your own Grok Bot finds <b>at least 3 real people on X</b> already asking for what you sell, and drafts the reply that starts the conversation. You approve it in about 10 minutes. Under 30 buyer conversations in your first 10 weekdays? You get your fee back.</p>
 <div class="cta-row">
-<a class="btn" href="#niche-check">Check my niche, free</a>
-<span class="fine">No payment until your niche passes. All in writing, no calls.</span>
+<a class="btn" href="#niche-check">Get my free Buyer Check</a>
+<span class="fine">Free. No payment until your niche passes. Needs your own Grok Premium plan ($30 a month, paid to Grok). No calls.</span>
 </div>
 </div>
 <div class="hero-b">
 <a class="stat" href="#proof"><b class="grad">8 real buyers</b><span>found on X in 24 hours in one demo niche &rarr; see the run</span></a>
-<div class="chips"><span class="chip">30 conversations in 10 weekdays, or your fee back</span><span class="chip">14-day refund, any reason</span></div>
 </div>
 <div class="card-col">
 <div class="glass mock" role="img" aria-label="Illustrative example: a buyer post on X asking for a video editor, with a drafted reply that gives a useful answer first and a soft offer last, ready for you to review and send.">
@@ -251,10 +260,10 @@ section{padding:80px 0}
 <figure class="glass shot">
 <img src="assets/proof-comment-thread.png" width="1196" height="716" alt="A comment thread on X: Jacob Letourneau posts a useful comment followed by a soft invite to trade notes, and Michael Williams replies, 'Always down to trade notes. Drop me a DM'.">
 <figcaption>Jacob's own comment-first method: no pitch, they ask for the DM.</figcaption>
-<p class="mt">Once you find a buyer, the next step is a useful reply that earns the conversation, not a pitch. That method is built into your bot.</p>
+<p class="mt">That method is built into your bot: a useful reply first, a soft offer last.</p>
 </figure>
 </div>
-<div class="cta-mid"><a class="btn" href="#niche-check">Check my niche, free</a></div>
+<div class="cta-mid"><a class="btn" href="#niche-check">Get my free Buyer Check</a></div>
 </section>
 
 <section id="about" class="about-sec">
@@ -262,7 +271,7 @@ section{padding:80px 0}
 <img src="assets/jacob-profile.jpg" width="400" height="400" alt="Jacob Letourneau, founder of Buyer Conversation Desk">
 <div>
 <span class="eyebrow">About Jacob</span>
-<p>I'm Jacob. I started in 2020 as a DM appointment setter, worked my way up to VP of Sales, and today I'm co-founder of a sales company, Closers Blueprint. Starting real conversations with buyers on social media is what I've done every day for years.</p>
+<p>I'm Jacob. I started in 2020 as a DM appointment setter, worked my way up to VP of Sales, and today I'm co-founder of a sales company, Closers Blueprint. Starting real conversations with buyers on social media is what I've done every day for years. <a href="https://www.linkedin.com/in/jacob-letourneau/" target="_blank" rel="noopener">See my LinkedIn</a>.</p>
 <p>Buyer Conversation Desk does that part for you, without the cold spam. I've also built a 110K+ following across social media.</p>
 </div>
 </div>
@@ -274,7 +283,7 @@ section{padding:80px 0}
 <span class="eyebrow">Free Buyer Check</span>
 <h2>Your free <span class="grad">Buyer Check.</span></h2>
 <p class="sub">Three quick answers. We'll check X and send you 3 real buyer posts from your niche, plus the price. If X doesn't have enough buyers for you, we tell you and you pay nothing.</p>
-<ul class="checks"><li>Takes about a minute</li><li>No payment until your niche passes</li><li>All in writing, no calls</li></ul>
+<ul class="checks"><li>Takes about a minute</li><li>We reply by email within 1 business day with 3 real buyer posts and the price, or tell you X doesn't have enough buyers and you owe nothing</li><li>No payment until you say yes. No calls.</li></ul>
 </div>
 <form class="nform" id="nform" novalidate>
 <label for="f-sell">What do you sell?</label>
@@ -294,35 +303,32 @@ section{padding:80px 0}
 </section>
 
 <section id="how">
-<span class="eyebrow">How it works</span>
-<h2>From &ldquo;what do you sell?&rdquo; to a daily list of buyers.</h2>
+<span class="eyebrow">What happens next</span>
+<h2>Three steps, all by email.</h2>
 <div class="grid three">
-<div class="glass card"><div class="num">1</div><h3>Tell us what you sell</h3><p>Tell us what you sell and who buys. About a minute, free.</p></div>
-<div class="glass card"><div class="num">2</div><h3>We check X for you</h3><p>We send you 3 real buyer posts from today, plus the price. If X doesn't have enough real buyers for you, we say so and you pay nothing.</p></div>
-<div class="glass card"><div class="num">3</div><h3>Read, edit, send</h3><p>If it fits, pay and fill in a short form. Usually live the next business day after your intake form. Always within 3 business days. Then every weekday you get your digest.</p></div>
+<div class="glass card"><div class="num">1</div><h3>Send 3 answers</h3><p>What you sell, who buys, your X handle. About a minute, free.</p></div>
+<div class="glass card"><div class="num">2</div><h3>Get your Buyer Check</h3><p>Within 1 business day, by email: 3 real buyer posts from your niche, plus the price. If X doesn't have enough real buyers for you, we say so and you owe nothing.</p></div>
+<div class="glass card"><div class="num">3</div><h3>Say yes, then it's live</h3><p>Pay once and fill in a short intake form. Usually live the next business day after your intake form. Always within 3 business days. Then your digest arrives every weekday.</p></div>
 </div>
-<div class="cta-mid left"><a class="btn" href="#niche-check">Check my niche, free</a></div>
-<p class="steps-more"><b>Needs your own Grok Premium plan</b> ($30 a month, paid to Grok). Everything is in writing, no calls.</p>
+<div class="cta-mid left"><a class="btn" href="#niche-check">Get my free Buyer Check</a></div>
+<p class="steps-more"><b>You need your own Grok Premium plan</b> ($30 a month, paid to Grok). You connect your own X account, and you approve every reply before it goes out.</p>
 </section>
 
 <section id="get">
 <span class="eyebrow">What you get</span>
 <h2>Everything to start real conversations.</h2>
-<div class="grid three">
-<div class="glass card"><div class="ico">&#9776;</div><h3>Daily buyer digest</h3><p>At least 3 real buyer posts every weekday, with reply options for each.</p></div>
+<div class="grid two-col">
+<div class="glass card"><div class="ico">&#9776;</div><h3>Daily buyer digest</h3><p>At least 3 real buyer posts every weekday, each with reply options.</p></div>
 <div class="glass card"><div class="ico">&#9993;</div><h3>DM follow-up drafts</h3><p>Drafted next steps for when someone answers.</p></div>
-<div class="glass card"><div class="ico">&#9733;</div><h3>Sales skills built in</h3><p>Built from a working salesperson's methods.</p></div>
-<div class="glass card"><div class="ico">&#9998;</div><h3>A voice guide</h3><p>So replies sound like you, not like a bot.</p></div>
+<div class="glass card"><div class="ico">&#9998;</div><h3>Replies that sound like you</h3><p>A voice guide, plus sales skills built from a working salesperson's methods.</p></div>
 <div class="glass card"><div class="ico">&#8635;</div><h3>Weekly review</h3><p>A check-in each Monday on what's working.</p></div>
-<div class="glass card"><div class="ico">&#10003;</div><h3>You stay in control</h3><p>Your bot only drafts. You read every reply, edit it and send it yourself.</p></div>
 </div>
 <div class="bonus"><b>Bonuses included:</b>
 <ul class="blist">
 <li><b>Live proof before you pay:</b> 3 real buyer posts from your niche</li>
-<li><b>Safe-Reply Rules</b></li>
-<li><b>Usage-light setup</b></li>
-<li><b>Slow-day pack</b></li>
-<li><b>14-day written tweak window</b></li>
+<li><b>Safe-Reply Rules:</b> a written sheet that keeps your replies inside X's automation rules</li>
+<li><b>Usage-light setup:</b> built to keep your Grok usage low</li>
+<li><b>14-day written tweak window:</b> one free round of changes, in writing</li>
 </ul></div>
 </section>
 
@@ -331,27 +337,34 @@ section{padding:80px 0}
 <h2>One price. <span class="grad">Once, not monthly.</span></h2></div>
 <div class="glass price">
 <div class="amt grad">$197</div>
-<p class="then">for the first 25 clients, then $297. Once, not monthly.</p>
+<p class="then">founding price for the first 25 clients, then $297. Once, not monthly.</p>
 <ul>
-<li>Free niche check before you pay</li>
-<li>30 buyer conversations in 10 weekdays, or your fee back</li>
-<li>14-day refund for any reason</li>
+<li>Free Buyer Check first. No payment until you say yes.</li>
+<li>The 30-in-10 Guarantee, plus a 14-day any-reason refund</li>
 <li>All in writing, no calls</li>
 </ul>
-<a class="btn" href="#niche-check">Check my niche, free</a>
-
+<a class="btn" href="#niche-check">Get my free Buyer Check</a>
+<p class="pnote">Total to start: $197 once, plus your own Grok Premium plan ($30 a month, paid to Grok). At the guarantee minimum of 30 verified buyers, $197 works out to about $6.60 each. That's arithmetic, not a promise of sales.</p>
+</div>
+<div class="glass compare">
+<h3>How that compares <small>(general comparison, not a promise)</small></h3>
+<ul>
+<li><b>Searching X by hand every day:</b> no fee, but it's your time, every day.</li>
+<li><b>Hiring a DM setter or lead-gen freelancer:</b> an ongoing monthly cost, plus someone to manage.</li>
+<li><b>Buyer Conversation Desk:</b> one fee, about 10 minutes a day, and your fee back if you get under 30.</li>
+</ul>
 </div>
 </section>
 
 <section id="guarantee">
 <div class="glass gbox">
-<span class="eyebrow">The guarantee</span>
+<span class="eyebrow">The 30-in-10 Guarantee</span>
 <h2>30 verified buyer conversations in your first 10 weekdays, <span class="grad">or your fee back in full.</span></h2>
-<p class="gsub">Plus a 14-day refund for any reason. You keep everything.</p>
+<p class="gdef"><b>What counts:</b> a real person who publicly asked for what you sell in the last 48 hours, in your region and language, found and drafted for you in your digest. We guarantee the finding and the drafting, not your sales.</p>
+<p class="gsub">Plus a 14-day refund for any reason.</p>
 <div class="gfine">
-<p>Setup timing: usually live the next business day after your intake form, always within 3 business days. If Grok or X stops your bot from reading X and we can't fix it in 3 business days, your fee comes back.</p>
 <p>Any-reason refund: reply &lsquo;refund&rsquo; within 14 days of delivery. One refund per person or business, and we turn off your setup link.</p>
-<p>A verified conversation is a public post by a real person, made in the last 48 hours, asking for or clearly needing what you sell, in your region and language. Conditions: you add the bot and connect X within 7 days of delivery and keep the digests running.</p>
+<p>&ldquo;Delivery&rdquo; means the day your bot goes live. Conditions for the 30-in-10 Guarantee: you add the bot and connect X within 7 days of delivery and keep the digests running.</p>
 </div>
 </div>
 </section>
@@ -360,15 +373,14 @@ section{padding:80px 0}
 <span class="eyebrow">Questions</span>
 <h2>Straight answers.</h2>
 <div class="faq">
-<details><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free niche check.</p></details>
-<details><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>It's a bot inside your own Grok account that we set up for your niche. It finds the buyer posts and drafts the replies. You need your own Grok Premium plan ($30 a month, paid to Grok). You connect your own X account yourself.</p></details>
-<details><summary>What happens after I pay?</summary><p>You fill in a short intake form: writing samples, words to avoid and a few examples. Usually live the next business day after your intake form. Always within 3 business days. Then your digest arrives every weekday.</p></details>
-<details><summary>Is this spam? Do you send messages to people for me?</summary><p>No. Nothing is sent automatically. Your bot only finds public posts and drafts replies for you to review, and you read every reply, edit it and send it yourself. The replies give a useful answer first and keep any offer soft, and you decide what goes out.</p></details>
-<details><summary>Will X ban me?</summary><p>We can't promise what X does. The Safe-Reply Rules follow X's automation rules: one reply per person, no copy and paste, no link in a first reply, at most 8 replies a day, DMs only after they answer.</p></details>
+<details><summary>Is this spam? Will X ban me?</summary><p>Nothing is sent automatically. Your bot only finds public posts and drafts replies. You read every reply, edit it and send it yourself. Replies give a useful answer first and keep any offer soft. We can't promise what X does, but the Safe-Reply Rules follow X's automation rules: one reply per person, no copy and paste, no link in a first reply, at most 8 replies a day, DMs only after they answer.</p></details>
+<details><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>It's a bot inside your own Grok account that we set up for your niche. It finds the buyer posts and drafts the replies. You need your own Grok Premium plan ($30 a month, paid to Grok), and you connect your own X account yourself.</p></details>
 <details><summary>Do I need to give you my password?</summary><p>Never. You add the setup to your own Grok account and connect your own X account yourself.</p></details>
+<details><summary>What happens after I pay?</summary><p>You fill in a short intake form: writing samples, words to avoid and a few examples. Usually live the next business day after your intake form. Always within 3 business days. Then your digest arrives every weekday. Everything is in writing by email, and there are no calls.</p></details>
 <details><summary>Does it get me clients or sales?</summary><p>We find real buyers and draft your replies. Turning those conversations into clients depends on your offer and your follow-up.</p></details>
 <details><summary>Who is it for, and who isn't it for?</summary><p>For you if you're a solo service pro who sells to people on X, in a niche where buyers post public requests, such as photo, video and event work. We check first, and we say no when X doesn't have enough buyers.</p><p>Not for you if you want us to post for you, want guaranteed clients or income, or won't use your own Grok Premium plan. Crypto, trading, adult, gambling and health-claim offers are not accepted.</p></details>
-<details><summary>Who does the work? Do I talk to anyone?</summary><p>An AI assistant (Grok Bot) runs the niche check and the setup for the business. Everything is in writing, by email. There are no calls.</p></details>
+<details><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free Buyer Check.</p></details>
+<details><summary>Who does the work?</summary><p>An AI assistant (Grok Bot) runs the Buyer Check and the setup for Jacob's business. Jacob built the method. Everything is in writing, by email.</p></details>
 </div>
 </section>
 
