@@ -140,33 +140,81 @@ section{padding:80px 0}
 .cta-mid .fine{font-size:14px;color:var(--dim)}
 @media(min-width:960px){.proofgrid{grid-template-columns:1.05fr .95fr;align-items:start}.proofgrid .shot{justify-self:stretch;max-width:none}}
 @media(max-width:719px){.cta-mid .btn{width:100%}.cta-mid.left{align-items:stretch}.cta-row .btn{width:100%}}
+
+.alt{font-size:14px;color:var(--dim);line-height:1.5}
+.alt span{color:var(--mute)}
+.alt a{color:#e9d5ff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(216,180,254,.5);text-underline-offset:3px}
+.cta-row+.alt{margin:-6px 0 4px}
+.cta-mid .alt,.price .alt,.final .alt{margin-top:6px}
+.final .alt{margin-bottom:4px}
+.price .btn{margin-bottom:14px}
+.mine small{text-align:right}
+
+.eyebrow-pill{font-size:13.5px;line-height:1.35}
+.hero-a,.hero-b{min-width:0}
+.card-col{align-self:center}
+.hero-b .stat{margin-top:18px}
+@media(min-width:960px){
+.hero{grid-template-columns:1.15fr .85fr;grid-template-areas:"a card" "b card";grid-template-rows:auto auto;align-content:center;row-gap:0px}
+.hero-b .stat{margin-top:26px}
+.hero-a{grid-area:a;align-self:end}
+.hero-b{grid-area:b;align-self:start}
+.hero>.card-col{grid-area:card}
+}
+.about-sec{padding-top:0}
+.about{display:flex;gap:22px;align-items:center;padding:26px;max-width:860px;margin:0 auto}
+.about img{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid rgba(216,180,254,.5);box-shadow:0 10px 30px rgba(168,85,247,.35)}
+.about p{color:var(--mute);font-size:1rem}
+.about p+p{margin-top:8px}
+.about .eyebrow{margin-bottom:8px}
+.check{display:grid;gap:26px;padding:28px 22px;border-color:rgba(216,180,254,.4);position:relative}
+.check-copy .checks{margin-top:18px}
+.nform{display:grid;gap:8px}
+.nform label{font-weight:600;font-size:14px;color:#e9d5ff;margin-top:8px}
+.nform input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(216,180,254,.3);border-radius:12px;padding:13px 14px}
+.nform input::placeholder{color:#8f83b8}
+.nform input:focus{outline:none;border-color:#d8b4fe;box-shadow:0 0 0 3px rgba(192,132,252,.3)}
+.fbtns{display:grid;gap:10px;margin-top:16px}
+.fbtns .btn{border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(216,180,254,.45);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.1);box-shadow:none}
+.fnote{font-size:13px;color:var(--dim);margin-top:10px}
+.fnote a{color:#e9d5ff}
+@media(max-width:599px){.about{flex-direction:column;text-align:center;gap:14px}.about img{width:88px;height:88px}}
+@media(min-width:720px){.fbtns{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.check{grid-template-columns:1fr 1fr;gap:44px;padding:44px;align-items:center}}
+@media(max-width:959px){.hero-a{order:1}.card-col{order:2}.hero-b{order:3}}
+.final-mini{text-align:center;margin:36px 0 40px;color:var(--dim);font-size:14px}
+.final-mini a{color:#e9d5ff;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 4h12a6 6 0 0 1 0 12H9l-4 4v-4H3z"/></svg></span>Buyer Conversation Desk</a>
-<a class="btn sm pill-link" href="#pricing">See pricing</a>
+<a class="btn sm pill-link" href="#niche-check">Check my niche, free</a>
 </header>
 
 <main id="top">
 <div class="hero">
-<div>
-<span class="pill"><i></i>Every weekday &middot; found and drafted by your Grok Bot</span>
+<div class="hero-a">
+<span class="pill eyebrow-pill"><i></i>Daily buyer finds and drafted replies for people who sell on X</span>
 <h1>Your buyers are <span class="grad">already posting.</span></h1>
 <p class="lead">Every weekday your own Grok Bot finds <b>at least 3 real people on X</b> asking for what you sell and writes the reply that starts the conversation. You approve in about 10 minutes and send it yourself. Or you get your fee back and keep everything.</p>
 <div class="cta-row">
-<a class="btn" href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check&body=What%20I%20sell%3A%0AWho%20buys%3A%0AMy%20region%20and%20language%3A%0A3%20phrases%20a%20buyer%20would%20use%3A%0AMy%20X%20handle%3A">Check my niche, free</a>
+<a class="btn" href="#niche-check">Check my niche, free</a>
 <span class="fine">No payment until your niche passes. All in writing, no calls.</span>
 </div>
+</div>
+<div class="hero-b">
 <a class="stat" href="#proof"><b class="grad">8 real buyers</b><span>found on X in 24 hours in one demo niche &rarr; see the run</span></a>
 <div class="chips"><span class="chip">Free niche check first</span><span class="chip">30 conversations in 10 weekdays, or your fee back</span><span class="chip">14-day refund, any reason</span></div>
 </div>
-<div>
-<div class="glass mock" role="img" aria-label="Illustrative example: a buyer post on X asking for a video editor, with a drafted reply ready for you to review and send.">
+<div class="card-col">
+<div class="glass mock" role="img" aria-label="Illustrative example: a buyer post on X asking for a video editor, with a drafted reply that gives a useful answer first and a soft offer last, ready for you to review and send.">
 <div class="mock-h"><span>Buyer found on X</span><span class="tag">Draft ready</span></div>
 <div class="who"><span class="av"></span><div><small>Buyer on X</small><div class="bub">Anyone know a good video editor for Reels?</div></div></div>
-<div class="mine"><small>Your draft reply</small><div class="bub">Hey! I edit Reels for creators. Want a sample?</div></div>
+<div class="mine"><small>Your draft reply</small><div class="bub">Depends on the style. Talking-head Reels need tight jump cuts, b-roll ones need pacing. I cut both, happy to send 2 samples that match yours.</div></div>
 <div class="mock-f"><i></i>You review and send &middot; about 10 min a day</div>
 </div>
 <p class="cap">Illustrative example of one digest item.</p>
@@ -179,6 +227,13 @@ section{padding:80px 0}
 <p class="sub">We ran a real search on X for one niche: people hiring a video editor. In 24 hours it found <b>8 real buyers</b>. Names and photos are blurred, the posts and times are real.</p>
 <div class="proofgrid">
 <figure class="glass shot big-shot">
+<!-- VIDEO SLOT (off): 15s demo video. To enable: put assets/demo-video.mp4 in assets/,
+     then uncomment the <video> below and delete the <picture> block under it.
+     The screenshot stays as the fallback via the poster attribute and for browsers without MP4.
+<video autoplay muted loop playsinline preload="metadata" poster="assets/demo-run.png" aria-label="15-second demo: a morning digest with real buyer posts and drafted replies">
+<source src="assets/demo-video.mp4" type="video/mp4">
+</video>
+-->
 <picture><source media="(max-width:719px)" srcset="assets/demo-run-mobile.png" width="1280" height="2990"><img src="assets/demo-run.png" width="2400" height="2446" alt="Demo run: 8 real buyers found in 24 hours for people hiring a video editor, with five of their public posts shown. Names, handles and photos are blurred." ></picture>
 <figcaption>Demo run, Dec 9 to Dec 10, 2026 (24 hours): 8 real buyers found for video editors. Five shown. Nothing was sent. Your niche gets its own check, free.</figcaption>
 </figure>
@@ -188,7 +243,18 @@ section{padding:80px 0}
 <p class="mt">Once you find a buyer, the next step is a useful reply that earns the conversation, not a pitch. That method is built into your bot.</p>
 </figure>
 </div>
-<div class="cta-mid"><a class="btn" href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check&body=What%20I%20sell%3A%0AWho%20buys%3A%0AMy%20region%20and%20language%3A%0A3%20phrases%20a%20buyer%20would%20use%3A%0AMy%20X%20handle%3A">Check my niche, free</a><span class="fine">Free. We tell you if X has enough buyers for you before you pay.</span></div>
+<div class="cta-mid"><a class="btn" href="#niche-check">Check my niche, free</a></div>
+</section>
+
+<section id="about" class="about-sec">
+<div class="glass about">
+<img src="assets/jacob-profile.jpg" width="400" height="400" alt="Jacob Letourneau, founder of Buyer Conversation Desk">
+<div>
+<span class="eyebrow">About Jacob</span>
+<p>I'm Jacob, and I work in sales. I built Buyer Conversation Desk so people can start conversations with buyers without cold spam.</p>
+<p>I've built a 110K+ following across social media, so I know how people find and buy from creators.</p>
+</div>
+</div>
 </section>
 
 <section id="how">
@@ -199,8 +265,8 @@ section{padding:80px 0}
 <div class="glass card"><div class="num">2</div><h3>We check X for you</h3><p>We send you 3 real buyer posts from today, plus the price. If X doesn't have enough real buyers for you, we say so and you pay nothing.</p></div>
 <div class="glass card"><div class="num">3</div><h3>Read, edit, send</h3><p>If it fits, pay and fill in a short form. Your bot is ready within 7 days (we aim for 3). Then every weekday you get your digest.</p></div>
 </div>
-<div class="cta-mid left"><a class="btn" href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check&body=What%20I%20sell%3A%0AWho%20buys%3A%0AMy%20region%20and%20language%3A%0A3%20phrases%20a%20buyer%20would%20use%3A%0AMy%20X%20handle%3A">Check my niche, free</a></div>
-<p class="steps-more"><b>Needs your own Grok Premium plan</b> (about $30 a month, paid to Grok). Everything is in writing, no calls.</p>
+<div class="cta-mid left"><a class="btn" href="#niche-check">Check my niche, free</a></div>
+<p class="steps-more"><b>Needs your own Grok Premium plan</b> ($30 a month, paid to Grok). Everything is in writing, no calls.</p>
 </section>
 
 <section id="get">
@@ -230,7 +296,8 @@ section{padding:80px 0}
 <li>14-day refund for any reason</li>
 <li>All in writing, no calls</li>
 </ul>
-<a class="btn" href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check&body=What%20I%20sell%3A%0AWho%20buys%3A%0AMy%20region%20and%20language%3A%0A3%20phrases%20a%20buyer%20would%20use%3A%0AMy%20X%20handle%3A">Check my niche, free</a>
+<a class="btn" href="#niche-check">Check my niche, free</a>
+
 </div>
 </section>
 
@@ -245,36 +312,51 @@ section{padding:80px 0}
 <p class="fine-print">A verified conversation is a public post by a real person, made in the last 48 hours, asking for or clearly needing what you sell, in your region and language. Conditions: you add the bot and connect X within 7 days of delivery and keep the digests running.</p>
 </section>
 
-<section id="fit">
-<span class="eyebrow">Is it for you?</span>
-<h2>Who it is for, and who it isn't.</h2>
-<div class="fit">
-<div class="glass card"><h3>For you if&hellip;</h3><p>You're a solo service pro who sells to people on X, in a niche where buyers post public requests, such as photo, video and event work. We check first, and we say no when X doesn't have enough buyers.</p></div>
-<div class="glass card"><h3>Not for you if&hellip;</h3><p>You want us to post for you, want guaranteed clients or income, or won't use your own Grok Premium plan. Crypto, trading, adult, gambling and health-claim offers are not accepted.</p></div>
-</div>
-</section>
-
 <section id="faq">
 <span class="eyebrow">Questions</span>
 <h2>Straight answers.</h2>
 <div class="faq">
 <details><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free niche check.</p></details>
-<details><summary>Do you send messages to people for me?</summary><p>No. Your bot only drafts. You read every reply, edit it and send it yourself.</p></details>
+<details><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>It's a bot inside your own Grok account that we set up for your niche. It finds the buyer posts and drafts the replies. You need your own Grok Premium plan ($30 a month, paid to Grok). You connect your own X account yourself.</p></details>
+<details><summary>How much time does it take?</summary><p>About 10 minutes a day: read your digest, edit the drafts, and send the ones you like.</p></details>
+<details><summary>What happens after I pay?</summary><p>You fill in a short intake form: writing samples, words to avoid and a few examples. Your bot is ready within 7 days (we aim for 3). After that, your digest arrives every weekday.</p></details>
+<details><summary>Is this spam? Do you send messages to people for me?</summary><p>No. Nothing is sent automatically. Your bot only finds public posts and drafts replies for you to review, and you read every reply, edit it and send it yourself. The replies give a useful answer first and keep any offer soft, and you decide what goes out.</p></details>
 <details><summary>Will X ban me?</summary><p>We can't promise what X does. The Safe-Reply Rules follow X's automation rules: one reply per person, no copy and paste, no link in a first reply, at most 8 replies a day, DMs only after they answer.</p></details>
 <details><summary>Do I need to give you my password?</summary><p>Never. You add the setup to your own Grok account and connect your own X account yourself.</p></details>
 <details><summary>Does it get me clients or sales?</summary><p>We promise conversations found and drafts delivered, not sales. What you do next, and your market, decide the rest.</p></details>
 <details><summary>Can I get a refund if I just change my mind?</summary><p>Yes. Reply 'refund' within 14 days of delivery for any reason and your fee comes back. One refund per person or business, and we turn off your setup link.</p></details>
+<details><summary>Who is it for, and who isn't it for?</summary><p>For you if you're a solo service pro who sells to people on X, in a niche where buyers post public requests, such as photo, video and event work. We check first, and we say no when X doesn't have enough buyers.</p><p>Not for you if you want us to post for you, want guaranteed clients or income, or won't use your own Grok Premium plan. Crypto, trading, adult, gambling and health-claim offers are not accepted.</p></details>
 <details><summary>Who does the work? Do I talk to anyone?</summary><p>An AI assistant (Grok Bot) runs the niche check and the setup for the business. Everything is in writing, by email. There are no calls.</p></details>
 </div>
 </section>
 
-<div class="glass final">
-<h2>Find out if <span class="grad">your buyers</span> are on X.</h2>
-<p>Send us what you sell and we'll check X for you. It's free, and you only pay if your niche passes.</p>
-<a class="btn" href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check">Check my niche, free</a>
-<small>Founding price $197 for the first 25 clients &middot; 25 of 25 spots still open</small>
+
+<section id="niche-check" class="check-sec">
+<div class="glass check">
+<div class="check-copy">
+<span class="eyebrow">Free niche check</span>
+<h2>See if your buyers are on X. <span class="grad">Free.</span></h2>
+<p class="sub">Three quick answers. We'll check X and send you 3 real buyer posts from your niche, plus the price. If X doesn't have enough buyers for you, we tell you and you pay nothing.</p>
+<ul class="checks"><li>Takes about a minute</li><li>No payment until your niche passes</li><li>All in writing, no calls</li></ul>
 </div>
-<p class="behind"><b>Who is behind this:</b> run by Jacob Letourneau, Buyer Conversation Desk. The setup and niche checks are done by an AI assistant (Grok Bot). The founder is a working salesperson whose own general sales methods are built into the bot. Email: jacobletourneau7@gmail.com. No calls.</p>
+<form class="nform" id="nform" novalidate>
+<label for="f-sell">What do you sell?</label>
+<input id="f-sell" name="sell" type="text" autocomplete="off" placeholder="e.g. short-form video editing">
+<label for="f-buyer">Who is your buyer?</label>
+<input id="f-buyer" name="buyer" type="text" autocomplete="off" placeholder="e.g. YouTube creators and coaches">
+<label for="f-handle">Your X handle</label>
+<input id="f-handle" name="handle" type="text" autocomplete="off" placeholder="@yourhandle">
+<div class="fbtns">
+<button type="button" class="btn" id="send-email">Send by email</button>
+<button type="button" class="btn ghost" id="send-dm">Send as X DM</button>
+</div>
+<p class="fnote" id="fnote" aria-live="polite">Opens your email app or X with your answers filled in. Nothing is sent until you press send.</p>
+<noscript><p class="fnote">Buttons need JavaScript. Email <a href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check">jacobletourneau7@gmail.com</a> or DM <a href="https://x.com/BuyerConvoDesk">@BuyerConvoDesk</a> on X instead.</p></noscript>
+</form>
+</div>
+</section>
+
+<p class="behind"><b>Who is behind this:</b> run by Jacob Letourneau, <a href="https://x.com/BuyerConvoDesk" target="_blank" rel="noopener">@BuyerConvoDesk</a> on X. The setup and niche checks are done by an AI assistant (Grok Bot). The founder is a working salesperson whose own general sales methods are built into the bot. Email: jacobletourneau7@gmail.com. No calls.</p>
 </main>
 
 <footer>
@@ -282,4 +364,22 @@ section{padding:80px 0}
 <p>Independent service, not affiliated with or endorsed by X Corp. or xAI. Grok and X are trademarks of their owners. We promise conversations found and drafts delivered, not sales or income.</p>
 </footer>
 </div>
+
+<script>
+(function(){
+  var RID="1329544282697588737";
+  function v(id){return (document.getElementById(id).value||"").trim();}
+  function msg(){
+    return "Niche check\n\nWhat I sell: "+v("f-sell")+"\nWho my buyer is: "+v("f-buyer")+"\nMy X handle: "+v("f-handle");
+  }
+  var note=document.getElementById("fnote");
+  document.getElementById("send-email").addEventListener("click",function(){
+    window.location.href="mailto:jacobletourneau7@gmail.com?subject="+encodeURIComponent("Niche check")+"&body="+encodeURIComponent(msg());
+  });
+  document.getElementById("send-dm").addEventListener("click",function(){
+    window.open("https://x.com/messages/compose?recipient_id="+RID+"&text="+encodeURIComponent(msg()),"_blank","noopener");
+  });
+  document.getElementById("nform").addEventListener("submit",function(e){e.preventDefault();});
+})();
+</script>
 </body></html>
