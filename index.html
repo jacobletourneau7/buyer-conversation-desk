@@ -266,6 +266,33 @@ section{padding:80px 0}
 .whatbox li{color:var(--mute);font-size:15px;line-height:1.5}
 .whatbox li b{color:var(--ink)}
 .whatbox .wb-k{display:inline-block;margin-right:8px;color:var(--v2);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* Buyer Check on-page opt-in */
+.nform .opt{font-weight:400;color:var(--dim)}
+.nform input[type=email]{font-size:16px}
+.fbtns.single{grid-template-columns:1fr}
+.fbtns.single .btn{width:100%}
+.fnote.consent{font-size:12px;line-height:1.5}
+.ferr{color:#fda4af;font-size:14px;margin-top:6px}
+.result{padding:28px 22px;border-color:rgba(216,180,254,.4);scroll-margin-top:16px}
+.result:focus{outline:none}
+.result .sub{max-width:46em}
+.buyers{display:grid;gap:14px;margin:22px 0}
+.buyer{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.buyer header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.buyer header span{color:var(--dim);font-size:13px}
+.buyer blockquote{color:var(--ink);font-size:15px;line-height:1.5;border-left:3px solid var(--v);padding-left:12px;margin:0 0 10px}
+.buyer .angle{color:var(--mute);font-size:14px;line-height:1.5}
+.buyer .angle b{color:#e9d5ff}
+.buyer .vlink{display:inline-block;margin-top:10px;font-size:13px;color:#e9d5ff;font-weight:600}
+.rcta{display:grid;gap:10px;margin-top:6px;justify-items:start}
+.rcta .btn{white-space:normal;text-align:center}
+.sync{margin-top:14px}
+.fallback{margin-top:18px;padding:16px 18px;border:1px solid rgba(251,191,36,.5);border-radius:14px;background:rgba(251,191,36,.08)}
+.fallback p{margin-bottom:12px;color:var(--ink);font-size:15px}
+.fallback .btn{white-space:normal;width:100%;text-align:center}
+@media(max-width:719px){.rcta .btn{width:100%}.rcta{justify-items:stretch}}
+@media(min-width:960px){.result{padding:44px}.buyers{grid-template-columns:repeat(3,1fr)}}
 </style>
 <!-- BCD analytics: GA4 + Microsoft Clarity + X Pixel + events + UTM capture (draft, not published) -->
 <script>
@@ -409,6 +436,7 @@ section{padding:80px 0}
     });
   }
   window.BCD.track = track;
+  window.BCD.xLead = function () { xFire(X_PIXEL_BUYER_CHECK); };
 
   // Tag the Clarity session with the landing source once.
   (function () {
@@ -432,13 +460,12 @@ section{padding:80px 0}
 
     // Buyer Check CTAs (in-page links to the form) and the form's send buttons.
     if (explicit === "click_buyer_check" || (href === "#niche-check")) {
+      // The X Lead pixel (rmysu / 16frnu) now fires only on a real form submit, not on CTA clicks.
       track("click_buyer_check", { cta_location: el.getAttribute("data-bcd-cta") || "unknown", link_text: text });
-      xFire(X_PIXEL_BUYER_CHECK);
       return;
     }
-    if (explicit === "buyer_check_send") {
-      track("buyer_check_send", { method: el.getAttribute("data-bcd-method") || "unknown", source_label: window.BCD.sourceLabel() || "(none)" });
-      xFire(X_PIXEL_BUYER_CHECK);
+    if (explicit === "click_stripe_checkout") {
+      track("click_stripe_checkout", { link_url: href.slice(0, 200), niche_track: el.getAttribute("data-bcd-track") || "video_editing" });
       return;
     }
     if (!href) return;
@@ -586,29 +613,81 @@ section{padding:80px 0}
 <li><span class="wb-k">What you need</span>It runs on your own Grok Premium account, $30 a month, paid to Grok.</li>
 </ol>
 </div>
-<div class="glass check">
+<div class="glass check" id="check-form-wrap">
 <div class="check-copy">
 <span class="eyebrow">Free Buyer Check</span>
 <h2>See buyers in your own niche <span class="grad">before you pay.</span></h2>
-<p class="sub">This is your free Buyer Check. Answer four quick questions and we search X for your niche, then send you 3 real buyer posts and the price. We only say yes when X shows enough buyers to keep the &ldquo;3 or more a weekday&rdquo; pace. If it doesn't, we tell you and you owe nothing.</p>
-<ul class="checks"><li>Takes about a minute</li><li>Reply by email within 1 business day: 3 real buyer posts and the price, or a plain no</li><li>No payment until you say yes.</li></ul>
+<p class="sub">Fill in the short form. Video editors and videographers see their Buyer Check result on this page right away, with 3 real buyer posts from the last few days. Every other niche gets a custom check by email within 1 business day: 3 real buyer posts and a straight yes or no.</p>
+<ul class="checks"><li>Takes about 30 seconds</li><li>Video editing / videography: your result appears on this page, no waiting</li><li>Any other niche: 3 real buyer posts and a yes or no by email within 1 business day</li><li>No payment until your niche passes.</li></ul>
 </div>
 <form class="nform" id="nform" novalidate>
-<label for="f-sell">What do you sell?</label>
-<input id="f-sell" name="sell" type="text" autocomplete="off" placeholder="e.g. short-form video editing">
-<label for="f-buyer">Who is your buyer?</label>
-<input id="f-buyer" name="buyer" type="text" autocomplete="off" placeholder="e.g. YouTube creators and coaches">
-<label for="f-handle">Your X handle</label>
-<input id="f-handle" name="handle" type="text" autocomplete="off" placeholder="@yourhandle">
-<label for="f-region">Region and language</label>
-<input id="f-region" name="region" type="text" autocomplete="off" placeholder="e.g. US and Canada, English">
-<div class="fbtns">
-<button type="button" class="btn" id="send-email" data-bcd-event="buyer_check_send" data-bcd-method="email">Send by email</button>
-<button type="button" class="btn ghost" id="send-dm" data-bcd-event="buyer_check_send" data-bcd-method="x_dm">Send as X DM</button>
+<label for="f-name">First name</label>
+<input id="f-name" name="name" type="text" autocomplete="given-name" required placeholder="Your first name">
+<label for="f-email">Email</label>
+<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+<label for="f-niche">Your niche / what you sell</label>
+<select id="f-niche" name="niche" required>
+<option value="" selected disabled>Choose one</option>
+<option value="video">Video editing / videography</option>
+<option value="other">Other</option>
+</select>
+<div id="f-other-wrap" hidden>
+<label for="f-other">What do you sell?</label>
+<input id="f-other" name="niche_other" type="text" autocomplete="off" maxlength="120" placeholder="e.g. copywriting for SaaS founders">
 </div>
-<p class="fnote" id="fnote" aria-live="polite">Opens your email app or X with your answers filled in. Nothing is sent until you press send.</p>
-<noscript><p class="fnote">Buttons need JavaScript. Email <a href="mailto:jacobletourneau7@gmail.com?subject=Niche%20check" data-bcd-event="email_click">jacobletourneau7@gmail.com</a> or DM <a href="https://x.com/BuyerConvoDesk" data-bcd-event="outbound_x">@BuyerConvoDesk</a> on X instead.</p></noscript>
+<label for="f-handle">Your X handle <span class="opt">(optional)</span></label>
+<input id="f-handle" name="handle" type="text" autocomplete="off" autocapitalize="off" maxlength="40" placeholder="@yourhandle">
+<input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p class="ferr" id="ferr" role="alert" aria-live="assertive" hidden></p>
+<div class="fbtns single">
+<button type="submit" class="btn" id="check-submit">Run my free Buyer Check</button>
+</div>
+<p class="fnote consent">By submitting, you agree to receive your Buyer Check and short follow-up emails from Buyer Conversation Desk (Toronto, Ontario, Canada). Unsubscribe anytime.</p>
+<noscript><p class="fnote">This form needs JavaScript. Email <a href="mailto:jacobletourneau7@gmail.com?subject=Buyer%20Check" data-bcd-event="email_click">jacobletourneau7@gmail.com</a> with your name, email and what you sell instead.</p></noscript>
 </form>
+</div>
+
+<div class="glass result" id="check-result" tabindex="-1" hidden>
+<div id="result-video" hidden>
+<span class="eyebrow">Buyer Check result</span>
+<h2>Your niche passes our <span class="grad">30-in-10 Buyer Check.</span></h2>
+<p class="sub">Here are 3 real people who recently posted on X asking for a video editor or videographer. Each reply angle is a starting point for the reply your bot drafts and you approve. Public posts, checked Dec 11, 2026 at 12:30 PM ET.</p>
+<div class="buyers" id="buyers" data-refreshed="2026-12-11">
+<article class="buyer">
+<header><b>@joshuasethklein</b><span>Dec 9, 9:26 PM ET</span></header>
+<blockquote>&ldquo;Need a short form editor for my agency&rsquo;s ads. No time to talk back and fourth. Apply here&hellip;&rdquo;</blockquote>
+<p class="angle"><b>Reply angle:</b> He wants ads, fast, with no back and forth. Apply through his link, then reply with one line and your best short-form ad-style cut. Lead with your turnaround time.</p>
+<a class="vlink" href="https://x.com/joshuasethklein/status/2130851743219253371" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
+</article>
+<article class="buyer">
+<header><b>@AjBeenWallin</b><span>Dec 11, 9:52 AM ET</span></header>
+<blockquote>&ldquo;I need an editor for short form content [&hellip;] and long form (YouTube) ion got time to go through my stream for clips&hellip;&rdquo;</blockquote>
+<p class="angle"><b>Reply angle:</b> His problem is no time to dig clips out of his streams. Offer to turn one stream into 3 clips, one vertical and one for YouTube, as a small paid test. A busy thread (43 replies when checked), so a specific offer beats &ldquo;DM me&rdquo;.</p>
+<a class="vlink" href="https://x.com/AjBeenWallin/status/2131401808488923384" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
+</article>
+<article class="buyer">
+<header><b>@GaiusNjie</b><span>Dec 11, 11:12 AM ET</span></header>
+<blockquote>&ldquo;looking for a short form editor in the basket all niche dm me asap if you want the job&rdquo;</blockquote>
+<p class="angle"><b>Reply angle:</b> Only 3 replies when checked, so early. His bio says he brokers YouTube channels, so ask how many videos a week he needs and send one sample that fits his niche.</p>
+<a class="vlink" href="https://x.com/GaiusNjie/status/2131421813091570005" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
+</article>
+</div>
+<div class="rcta">
+<a class="btn" id="stripe-cta" href="https://buy.stripe.com/8x200iai2ecB0Qn8sA3gk00" target="_blank" rel="noopener" data-bcd-event="click_stripe_checkout" data-bcd-track="video_editing">Get my bot set up: $197 USD</a>
+<p class="fnote">Founding price for the first 25 clients, then $297 USD. Once, not monthly. 30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back. Runs on your own Grok Premium plan ($30 a month, paid to Grok).</p>
+</div>
+<p class="fnote sync" id="sync-video" aria-live="polite">Saving your details&hellip;</p>
+</div>
+<div id="result-other" hidden>
+<span class="eyebrow">Buyer Check received</span>
+<h2>Got it &mdash; running your custom <span class="grad">3-buyer check now.</span></h2>
+<p class="sub">We'll check X for 3 real buyers in your niche and email you the 3 buyer posts plus a straight yes or no on fit within 1 business day. We only send the $197 USD checkout link if your niche clears our 30-in-10 bar. If it doesn't, we tell you and you owe nothing.</p>
+<p class="fnote sync" id="sync-other" aria-live="polite">Saving your details&hellip;</p>
+</div>
+<div class="fallback" id="fallback" hidden>
+<p><b>We couldn't save your details automatically.</b> No problem, one tap sends them to us by email instead.</p>
+<a class="btn" id="fallback-link" href="mailto:jacobletourneau7@gmail.com" data-bcd-event="email_click">Email my details to us</a>
+</div>
 </div>
 </section>
 
@@ -742,30 +821,136 @@ section{padding:80px 0}
 <p>Independent service, not affiliated with or endorsed by X Corp. or xAI. Grok and X are trademarks of their owners. We promise buyers found and replies drafted, not sales or income.</p>
 <details class="terms" id="terms" data-bcd-faq="terms_privacy"><summary>Terms and privacy (short version)</summary>
 <p><b>Terms.</b> One-time fee in USD, paid before setup. The only refund is the 30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back (conditions above). To claim the 30-in-10 Guarantee, reply &ldquo;refund&rdquo; with your digests within 14 days after your 10th weekday. A valid claim is refunded in full to the original payment method within 5 business days. We guarantee buyers found and replies drafted, not replies, clients, sales or income. Your bot runs on your own Grok and X accounts; you approve and send every reply yourself and are responsible for following X's rules. Grok Premium is paid to Grok, not to us. We can't control changes X or Grok make to their products; if a change stops your digests, we fix the setup.</p>
-<p id="privacy"><b>Privacy.</b> Apart from the site analytics below, we only collect what you send us: your name, email, X handle, what you sell and the intake answers. We use it to run your Buyer Check and setup, and to email you about your service. Payments are processed by Stripe (or Wise if you choose it); we never see or store your full card details. We share your information only with the services we need to run your service (Stripe or Wise for payment, Google for email) and never sell it. We never ask for passwords, keep your information in password-protected accounts with access limited to us, and keep it only as long as we need it for your service and our records. Email us to see or delete your information. We use Google Analytics, Microsoft Clarity (heatmaps and session recordings) and the X Pixel to understand how visitors use this site, such as pages viewed, clicks and scrolls, and to see which posts and ads bring visitors. These tools do not collect your name or payment details through the site, and we never sell this data. If your browser sends a Do Not Track or Global Privacy Control signal, we do not load them.</p>
+<p id="privacy"><b>Privacy.</b> Apart from the site analytics below, we only collect what you send us: your name, email, X handle, what you sell and the intake answers. We use it to run your Buyer Check and setup, and to email you about your service. Payments are processed by Stripe (or Wise if you choose it); we never see or store your full card details. We share your information only with the services we need to run your service (Stripe or Wise for payment, FormSubmit to deliver the Buyer Check form to us, Google for email) and never sell it. We never ask for passwords, keep your information in password-protected accounts with access limited to us, and keep it only as long as we need it for your service and our records. Email us to see or delete your information. We use Google Analytics, Microsoft Clarity (heatmaps and session recordings) and the X Pixel to understand how visitors use this site, such as pages viewed, clicks and scrolls, and to see which posts and ads bring visitors. These tools do not collect your name or payment details through the site, and we never sell this data. If your browser sends a Do Not Track or Global Privacy Control signal, we do not load them.</p>
 </details>
 </footer>
 </div>
 
 <script>
 (function(){
-  var RID="1329544282697588737";
-  function v(id){return (document.getElementById(id).value||"").trim();}
-  function msg(){
-    return "Niche check\n\nWhat I sell: "+v("f-sell")+"\nWho my buyer is: "+v("f-buyer")+"\nMy X handle: "+v("f-handle")+"\nRegion and language: "+v("f-region");
-  }
-  function src(){
-    try { if (window.BCD && window.BCD.sourceLabel) { var s = window.BCD.sourceLabel(); if (s) return "\nSite source: " + s; } } catch (e) {}
-    return "";
-  }
-  var note=document.getElementById("fnote");
-  document.getElementById("send-email").addEventListener("click",function(){
-    window.location.href="mailto:jacobletourneau7@gmail.com?subject="+encodeURIComponent("Niche check")+"&body="+encodeURIComponent(msg()+src());
+  // Buyer Check opt-in: two tracks, delivered by AJAX via FormSubmit to the business Gmail.
+  var ENDPOINT = "https://formsubmit.co/ajax/fd41db3d399ec7df0d47c7938645c5e6";
+  var FALLBACK_TO = "jacobletourneau7@gmail.com";
+  var form = document.getElementById("nform");
+  if (!form) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var niche = $("f-niche"), otherWrap = $("f-other-wrap"), other = $("f-other"), err = $("ferr");
+  var submitting = false, submitted = false;
+
+  function trk(name, params) { try { if (window.BCD && window.BCD.track) window.BCD.track(name, params || {}); } catch (e) {} }
+  function val(id) { return ($(id).value || "").trim(); }
+  function attrib() { try { return (window.BCD && window.BCD.attribution && window.BCD.attribution()) || {}; } catch (e) { return {}; } }
+  function showErr(msg, el) { err.textContent = msg; err.hidden = false; if (el && el.focus) el.focus(); }
+  function clearErr() { err.hidden = true; err.textContent = ""; }
+
+  niche.addEventListener("change", function () {
+    var isOther = niche.value === "other";
+    otherWrap.hidden = !isOther;
+    other.required = isOther;
+    clearErr();
+    if (isOther) other.focus();
   });
-  document.getElementById("send-dm").addEventListener("click",function(){
-    window.open("https://x.com/messages/compose?recipient_id="+RID+"&text="+encodeURIComponent(msg()+src()),"_blank","noopener");
+
+  // CTAs scroll to the form (smooth scroll is set in CSS) and focus the first field.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href="#niche-check"]') : null;
+    if (!a || submitted) return;
+    setTimeout(function () { try { $("f-name").focus({ preventScroll: true }); } catch (x) {} }, 450);
   });
-  document.getElementById("nform").addEventListener("submit",function(e){e.preventDefault();});
+
+  function payload(track) {
+    var a = attrib();
+    var nicheLabel = track === "video_editing" ? "Video editing / videography" : "Other: " + val("f-other");
+    var handle = val("f-handle");
+    if (handle && handle.charAt(0) !== "@") handle = "@" + handle;
+    var p = {
+      name: val("f-name"),
+      email: val("f-email"),
+      niche: nicheLabel,
+      x_handle: handle || "(none)",
+      track: track === "video_editing" ? "Track 1 (video editing, instant result)" : "Track 2 (other niche, custom check within 1 business day)",
+      utm_source: a.utm_source || "", utm_medium: a.utm_medium || "", utm_campaign: a.utm_campaign || "", utm_content: a.utm_content || "", utm_term: a.utm_term || "",
+      referrer: a.referrer || "", landing_page: a.landing_page || "", page: location.href.slice(0, 300),
+      _subject: "Buyer Check opt-in: " + (track === "video_editing" ? "VIDEO EDITING" : "OTHER NICHE") + " - " + val("f-name"),
+      _template: "table", _captcha: "false", _honey: ($("f-honey").value || "")
+    };
+    return p;
+  }
+
+  function fallbackHref(p) {
+    var body = "Buyer Check request\n\nFirst name: " + p.name + "\nEmail: " + p.email + "\nNiche: " + p.niche + "\nX handle: " + p.x_handle +
+      "\nSource: " + ([p.utm_source, p.utm_medium, p.utm_campaign, p.utm_content].filter(Boolean).join(" / ") || p.referrer || "(direct)");
+    return "mailto:" + FALLBACK_TO + "?subject=" + encodeURIComponent("Buyer Check: " + p.niche) + "&body=" + encodeURIComponent(body);
+  }
+
+  function send(p, onOk, onFail) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+    var done = false;
+    function ok() { if (done) return; done = true; clearTimeout(timer); onOk(); }
+    function fail(why) { if (done) return; done = true; clearTimeout(timer); onFail(why); }
+    try {
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(p),
+        keepalive: true,
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.ok && j && (j.success === true || j.success === "true")) ok(); else fail("http_" + r.status);
+        });
+      }).catch(function () { fail("network"); });
+    } catch (e) { fail("exception"); }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (submitting || submitted) return;
+    clearErr();
+    var name = val("f-name"), email = val("f-email");
+    if (!name) return showErr("Please add your first name.", $("f-name"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr("Please enter a valid email so we can send your check.", $("f-email"));
+    if (!niche.value) return showErr("Please choose your niche.", niche);
+    if (niche.value === "other" && !val("f-other")) return showErr("Please tell us in a few words what you sell.", other);
+
+    // Spam trap: a filled hidden field means a bot. Pretend it worked, send nothing.
+    if ($("f-honey").value) { submitted = true; form.reset(); return; }
+
+    var track = niche.value === "video" ? "video_editing" : "other";
+    var p = payload(track);
+    submitting = true;
+    submitted = true;
+
+    // Tracking: GA4 + Clarity event, and the X Lead pixel (rmysu / 16frnu) on a real submit only.
+    trk("buyer_check_submit", { niche_track: track });
+    try { if (window.BCD && window.BCD.xLead) window.BCD.xLead(); } catch (x) {}
+
+    // Show the result right away, then confirm delivery in the background.
+    $("check-form-wrap").hidden = true;
+    var res = $("check-result");
+    res.hidden = false;
+    var video = track === "video_editing";
+    $("result-video").hidden = !video;
+    $("result-other").hidden = video;
+    var syncEl = $(video ? "sync-video" : "sync-other");
+    try { res.scrollIntoView({ behavior: "smooth", block: "start" }); res.focus({ preventScroll: true }); } catch (x) { res.scrollIntoView(); }
+
+    send(p, function () {
+      submitting = false;
+      syncEl.textContent = video
+        ? "We also logged your check and will follow up by email if you have any questions."
+        : "Your details are logged. Watch for our email (check spam too).";
+      trk("buyer_check_delivered", { niche_track: track });
+    }, function (why) {
+      submitting = false;
+      syncEl.textContent = "";
+      var fb = $("fallback");
+      $("fallback-link").href = fallbackHref(p);
+      fb.hidden = false;
+      trk("buyer_check_delivery_failed", { niche_track: track, reason: why });
+    });
+  });
 })();
 </script>
 </body></html>
