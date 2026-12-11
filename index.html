@@ -885,7 +885,7 @@ section{padding:80px 0}
 
   function send(p, onOk, onFail) {
     var ctl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 150000);
     var done = false;
     function ok() { if (done) return; done = true; clearTimeout(timer); onOk(); }
     function fail(why) { if (done) return; done = true; clearTimeout(timer); onFail(why); }
@@ -936,13 +936,16 @@ section{padding:80px 0}
     var syncEl = $(video ? "sync-video" : "sync-other");
     try { res.scrollIntoView({ behavior: "smooth", block: "start" }); res.focus({ preventScroll: true }); } catch (x) { res.scrollIntoView(); }
 
+    var slowTimer = setTimeout(function () { if (submitting) syncEl.textContent = "Still saving your details. This can take up to a minute, so keep reading or stay on this page."; }, 8000);
     send(p, function () {
+      clearTimeout(slowTimer);
       submitting = false;
       syncEl.textContent = video
         ? "We also logged your check and will follow up by email if you have any questions."
         : "Your details are logged. Watch for our email (check spam too).";
       trk("buyer_check_delivered", { niche_track: track });
     }, function (why) {
+      clearTimeout(slowTimer);
       submitting = false;
       syncEl.textContent = "";
       var fb = $("fallback");
