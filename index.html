@@ -937,22 +937,30 @@ section{padding:80px 0}
     try { res.scrollIntoView({ behavior: "smooth", block: "start" }); res.focus({ preventScroll: true }); } catch (x) { res.scrollIntoView(); }
 
     var slowTimer = setTimeout(function () { if (submitting) syncEl.textContent = "Still saving your details. This can take up to a minute, so keep reading or stay on this page."; }, 8000);
-    send(p, function () {
-      clearTimeout(slowTimer);
-      submitting = false;
-      syncEl.textContent = video
-        ? "We also logged your check and will follow up by email if you have any questions."
-        : "Your details are logged. Watch for our email (check spam too).";
-      trk("buyer_check_delivered", { niche_track: track });
-    }, function (why) {
-      clearTimeout(slowTimer);
-      submitting = false;
-      syncEl.textContent = "";
-      var fb = $("fallback");
-      $("fallback-link").href = fallbackHref(p);
-      fb.hidden = false;
-      trk("buyer_check_delivery_failed", { niche_track: track, reason: why });
-    });
+    var tries = 0, MAX_TRIES = 3, fb = $("fallback");
+    function attempt() {
+      tries++;
+      send(p, function () {
+        clearTimeout(slowTimer);
+        submitting = false;
+        fb.hidden = true;
+        syncEl.textContent = video
+          ? "We also logged your check and will follow up by email if you have any questions."
+          : "Your details are logged. Watch for our email (check spam too).";
+        trk("buyer_check_delivered", { niche_track: track, attempts: tries });
+      }, function (why) {
+        // First failure: show the one-tap email fallback right away, and keep retrying quietly in the background.
+        if (tries === 1) {
+          syncEl.textContent = "";
+          $("fallback-link").href = fallbackHref(p);
+          fb.hidden = false;
+          trk("buyer_check_delivery_failed", { niche_track: track, reason: why });
+        }
+        if (tries < MAX_TRIES) setTimeout(attempt, 4000);
+        else { clearTimeout(slowTimer); submitting = false; }
+      });
+    }
+    attempt();
   });
 })();
 </script>
