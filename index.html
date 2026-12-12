@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BuyerConvoDesk">
 <!-- Link preview uses the custom domain buyerconvodesk.com. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c084fc'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d081c'/%3E%3Cpath d='M16 18h22a10 10 0 0 1 0 20H26l-8 8v-8h-2z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -3 44 44' fill='none'%3E%3Crect x='-2' y='-3' width='44' height='44' rx='10' fill='%230d081c'/%3E%3Cdefs%3E%3ClinearGradient id='bubble' x1='0' y1='0' x2='.83' y2='1'%3E%3Cstop stop-color='%23e5d6ff'/%3E%3Cstop offset='.56' stop-color='%23b79aff'/%3E%3Cstop offset='1' stop-color='%238666fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M15 25h7a9 9 0 0 0 9-9v-4a9 9 0 0 1 7 9v12.9a1.1 1.1 0 0 1-1.8.8L31 31H21a8.5 8.5 0 0 1-8-6z' fill='%238861ef'/%3E%3Cpath d='M2 13C2 7.5 6.5 3 12 3h6.7A10.4 10.4 0 0 1 29 13.4c0 5.8-4.7 10.5-10.4 10.5H10L3.8 29a1.1 1.1 0 0 1-1.8-.85Z' fill='url(%23bubble)'/%3E%3Cpath d='M9 12.125h13M9 17.625h9' stroke='%2317112c' stroke-linecap='round' stroke-width='2.75'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/inter-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/flow.webp" media="(min-width:950px)">
@@ -275,7 +276,7 @@ option{color:#f4f3ff}
 .buyer,.fallback{padding:clamp(15px,2.2vw,30px);background:#1b1b30;border:1px solid #ffffff21;border-radius:16px;overflow-wrap:anywhere}
 .buyer header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-size:14px}
 .buyer header span,.angle{color:var(--muted);font-size:14px}
-.buyer blockquote{margin:15px 0}
+.buyer blockquote,.buyer .request{margin:15px 0}
 .buyer .vlink{margin-top:6px}
 .sync{color:#97e7d1}
 .fallback{margin-top:22px}
@@ -783,7 +784,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           <h2>See buyers in <span class="grad">your niche.</span></h2>
           <p class="sub">It takes about 30 seconds. Video editors and videographers get an instant result. Other niches get an email within 1 business day.</p>
           <ul class="outcomes">
-            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>Your result shows real buyer posts and a suggested way to respond to each.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>See one verified buyer post on X and a suggested reply.</p></div></li>
             <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Another service</h3><p>We check your niche and email you 3 real buyer posts and a yes or no. You’ll only get a checkout link if your niche passes.</p></div></li>
           </ul>
           <p class="note">Optional setup costs $197 USD once for the first 25 clients, then $297 USD. You need your own X account and Grok Premium ($30/month, paid to Grok).</p>
@@ -829,21 +830,14 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <div id="result-video" hidden>
 <span class="eyebrow">Buyer Check result</span>
 <h2>Your niche passes our <span class="grad">30-in-10 Buyer Check.</span></h2>
-<p class="sub">These two buyers posted on X within 48 hours of our check on Dec 12, 2026 at 10:06 AM ET. Each example includes a way to start the conversation. Your bot drafts replies for you to review, edit and send yourself.</p>
-<div class="buyers" id="buyers" data-refreshed="2026-12-12">
+<p class="sub">Here’s one verified buyer post from X. Your bot drafts a reply for you to review, edit and send.</p>
+<div class="buyers one" id="buyers" data-refreshed="2026-12-12">
 <article class="buyer">
-<header><b>@echrstian</b><span>Dec 10, 2026 at 3:21 PM ET</span></header>
-<p class="angle">3,031 followers · 3 replies when checked</p>
-<blockquote>&ldquo;We&rsquo;re hiring: Wedding &amp; Event Photo Editor (Remote), Behind-the-Scenes Videographer, Video &amp; Social Content Editor (Remote)&hellip;&rdquo;</blockquote>
-<p class="angle"><b>Reply angle:</b> A Toronto photo and video studio (Omilia Visuals) hiring a remote video and social content editor and a behind-the-scenes videographer on freelance terms. Apply through the careers link in the post (applications close Dec 15), then reply with one short social cut built from event footage.</p>
-<a class="vlink" href="https://x.com/echrstian/status/2131122049175245060" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
-</article>
-<article class="buyer">
-<header><b>@shezabubadino</b><span>Dec 10, 2026 at 7:54 PM ET</span></header>
-<p class="angle">Shez · Melbourne, Australia · 4,395 followers · 7 replies when checked</p>
-<blockquote>&ldquo;I am looking for an experienced video editor to join the team! You'll be editing my Warframe playthrough.&rdquo;</blockquote>
-<p class="angle"><b>Reply angle:</b> Suggest trimming repeated missions while keeping the best reactions. Ask Shez whether the edit should follow the full story or focus on highlights.</p>
-<a class="vlink" href="https://x.com/shezabubadino/status/2131190766659829930" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
+<header><b>@echrstian</b><span>Checked Dec 12, 2026 at 10:06 AM ET</span></header>
+<p class="angle">Omilia Visuals · Toronto, Ontario, Canada</p>
+<p class="request">On Dec 10, 2026, the studio posted that it needed a remote editor for social videos and a videographer to film behind the scenes at events.</p>
+<p class="angle"><b>Suggested reply</b><br>&ldquo;Would you like to see a short event reel that pairs each finished shot with a behind-the-scenes clip?&rdquo;</p>
+<a class="vlink" href="https://x.com/echrstian/status/2131036094945034252" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
 </article>
 </div>
 <div class="rcta">
