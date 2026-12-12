@@ -289,9 +289,8 @@ option{color:#f4f3ff}
 .pass-sample strong{color:var(--text);font-weight:620}
 .rcta .btn{width:min(100%,420px);padding-inline:12px}
 .rcta .fnote{text-wrap:balance}
-.sync{color:#97e7d1}
-.fallback{margin-top:22px;padding:clamp(15px,2.2vw,30px);background:#1b1b30;border:1px solid #ffffff21;border-radius:16px;overflow-wrap:anywhere}
-.fallback .btn{margin-top:12px}
+.nform .btn:disabled{cursor:wait;opacity:.75}
+#fallback-link{display:block;text-align:center;margin-top:12px;text-decoration:underline}
 /* Offer, terms and questions */
 .offer{grid-template-columns:minmax(0,1fr)}
 .offer .outcomes{margin-bottom:0}
@@ -912,15 +911,15 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
         <div data-bcd-section="what_this_is">
           <p class="eyebrow">Free Buyer Check</p>
           <h2>See buyers in <span class="grad">your niche.</span></h2>
-          <p class="sub">It takes about 30 seconds. Video editors and videographers get an instant result. Other niches get an email within 1 business day.</p>
+          <p class="sub">The form takes about 30 seconds. Your service and country determine how we check for buyers.</p>
           <ul class="outcomes">
-            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>See a sample buyer request and a drafted reply.</p></div></li>
-            <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Another service</h3><p>We check your niche and email you 3 real buyer posts and a yes or no. You’ll only get a checkout link if your niche passes.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Remote video editors in the US or Canada</h3><p>Select your country for an instant result, a sample buyer request and a drafted reply.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Everyone else</h3><p>For local videography, other services or a country outside the US or Canada, we’ll email you within an hour. We’ll also review your request if you leave your country blank.</p></div></li>
           </ul>
           <p class="note">Optional setup costs $197 USD once for the first 25 clients, then $297 USD. You need your own X account and Grok Premium ($30/month, paid to Grok).</p>
           <a class="text-link" href="#privacy">How we use your information <svg aria-hidden="true" class="icon i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
         </div>
-        <form class="nform" id="nform" novalidate>
+        <form class="nform" id="nform">
 <label for="f-name">First name</label>
 <input id="f-name" name="name" type="text" autocomplete="given-name" required placeholder="Your first name">
 <label for="f-email">Email</label>
@@ -928,11 +927,12 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <label for="f-niche">Your niche / what you sell</label>
 <select id="f-niche" name="niche" required>
 <option value="" selected disabled>Choose one</option>
-<option value="video">Video editing / videography</option>
-<option value="other">Other</option>
+<option value="remote_editor">Remote Video Editor</option>
+<option value="videographer">Videographer (local/on-site)</option>
+<option value="other">Other / uncertain</option>
 </select>
 <div id="f-other-wrap" hidden>
-<label for="f-other">What do you sell?</label>
+<label for="f-other">What do you sell? <span class="opt">(optional)</span></label>
 <input id="f-other" name="niche_other" type="text" autocomplete="off" maxlength="120" placeholder="e.g. copywriting for SaaS founders">
 </div>
 <label for="f-country">Your country <span class="opt">(optional)</span></label>
@@ -948,9 +948,10 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <input id="f-handle" name="handle" type="text" autocomplete="off" autocapitalize="off" maxlength="40" placeholder="@yourhandle">
 <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <p class="ferr" id="ferr" role="alert" aria-live="assertive" hidden></p>
-<div class="fbtns single">
+<div class="fbtns single" aria-live="polite">
 <button type="submit" class="btn" id="check-submit">Run my free Buyer Check</button>
 </div>
+<a id="fallback-link" data-bcd-event="email_click" hidden>Email my details instead</a>
 <p class="fnote consent">By submitting, you agree to receive your Buyer Check and short follow-up emails from Buyer Conversation Desk (Toronto, Ontario, Canada). Unsubscribe anytime.</p>
 <noscript><p class="fnote">This form needs JavaScript. Email <a href="mailto:jacobletourneau7@gmail.com?subject=Buyer%20Check" data-bcd-event="email_click">jacobletourneau7@gmail.com</a> with your name, email and what you sell instead.</p></noscript>
 </form>
@@ -967,25 +968,19 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <dt>Buyer request</dt>
 <dd>“Looking for a freelance video editor for weekly YouTube &amp; podcast clips — ongoing monthly work.”</dd>
 <dt>Drafted reply</dt>
-<dd>“Hey! How many clips do you need per episode, and how soon? I can share two recent podcast edits.”</dd>
+<dd>“How many clips do you need per episode? I'd start each one with the strongest moment so it works even for someone who hasn't seen the full conversation.”</dd>
 </dl>
 <p><strong>You review and send every reply.</strong> Your custom check with 3 fresh buyer posts + tailored reply angles for your niche will reach your inbox <strong>within an hour.</strong></p>
 </article>
-<a class="btn" id="stripe-cta" href="https://buy.stripe.com/8x200iai2ecB0Qn8sA3gk00" target="_blank" rel="noopener" data-bcd-event="click_stripe_checkout" data-bcd-track="video_editing">Get my bot set up: $197 USD</a>
+<a class="btn" id="stripe-cta" target="_blank" rel="noopener" data-bcd-event="click_stripe_checkout" data-bcd-track="video_editing">Get my bot set up: $197 USD</a>
 <p class="fnote">One-time setup for the first 25 clients, then $297 USD. Grok Premium is separate ($30/month, paid to Grok).<br>30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back.</p>
 </div>
-<p class="fnote sync" id="sync-video" aria-live="polite">Saving your details&hellip;</p>
 </div>
 <div id="result-other" hidden>
 <span class="eyebrow">Buyer Check received</span>
-<h2>Got it &mdash; running your custom <span class="grad">3-buyer check now.</span></h2>
-<p class="sub">We'll check X for 3 real buyers in your niche and email you the 3 buyer posts plus a straight yes or no on fit within 1 business day. We only send the $197 USD checkout link if your niche passes. If it doesn't, we tell you and you owe nothing.</p>
+<h2>Your request is in <span class="grad">manual review.</span></h2>
+<p class="sub">We'll check real buyer posts for your niche and location and email you within an hour.</p>
 <p class="fnote">Setup requires Grok Premium ($30/month, paid separately to Grok).</p>
-<p class="fnote sync" id="sync-other" aria-live="polite">Saving your details&hellip;</p>
-</div>
-<div class="fallback" id="fallback" hidden>
-<p><b>We couldn't confirm your details reached us.</b> To be safe, one tap sends them to us by email instead.</p>
-<a class="btn" id="fallback-link" href="mailto:jacobletourneau7@gmail.com" data-bcd-event="email_click">Email my details to us</a>
 </div>
 </div>
 
@@ -1282,7 +1277,8 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
   var niche = $("f-niche"), otherWrap = $("f-other-wrap"), other = $("f-other"), err = $("ferr");
-  var submitting = false, submitted = false;
+  var submit = $("check-submit"), fallback = $("fallback-link");
+  var submitting = false, submitted = false, attempts = 0;
   var LEAD_ID = newLeadId();
 
   function trk(name, params) { try { if (window.BCD && window.BCD.track) window.BCD.track(name, params || {}); } catch (e) {} }
@@ -1291,11 +1287,16 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   function showErr(msg, el) { err.textContent = msg; err.hidden = false; if (el && el.focus) el.focus(); }
   function clearErr() { err.hidden = true; err.textContent = ""; }
 
+  // Don't keep a mailto link with stale details after an edit.
+  form.addEventListener("input", function () {
+    clearErr();
+    fallback.hidden = true;
+    fallback.removeAttribute("href");
+  });
+
   niche.addEventListener("change", function () {
     var isOther = niche.value === "other";
     otherWrap.hidden = !isOther;
-    other.required = isOther;
-    clearErr();
     if (isOther) other.focus();
   });
 
@@ -1308,7 +1309,8 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 
   function payload(track) {
     var a = attrib();
-    var nicheLabel = track === "video_editing" ? "Video editing / videography" : "Other: " + val("f-other");
+    var nicheLabel = niche.options[niche.selectedIndex].text;
+    if (niche.value === "other" && val("f-other")) nicheLabel += ": " + val("f-other");
     var handle = val("f-handle");
     if (handle && handle.charAt(0) !== "@") handle = "@" + handle;
     var p = {
@@ -1318,10 +1320,10 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       x_handle: handle || "(none)",
       country: val("f-country") || "(not given)",
       lead_id: LEAD_ID,
-      track: track === "video_editing" ? "Track 1 (video editing, instant result)" : "Track 2 (other niche, custom check within 1 business day)",
+      track: track === "video_editing" ? "Track 1 (remote video editing, instant result)" : "Track 2 (manual review within an hour)",
       utm_source: a.utm_source || "", utm_medium: a.utm_medium || "", utm_campaign: a.utm_campaign || "", utm_content: a.utm_content || "", utm_term: a.utm_term || "",
       referrer: a.referrer || "", landing_page: a.landing_page || "", page: location.href.slice(0, 300),
-      _subject: "Buyer Check opt-in: " + (track === "video_editing" ? "VIDEO EDITING" : "OTHER NICHE") + " - " + val("f-name"),
+      _subject: "Buyer Check opt-in: " + (track === "video_editing" ? "REMOTE VIDEO EDITING" : "MANUAL REVIEW") + " - " + val("f-name"),
       _template: "table", _captcha: "false", _honey: ($("f-honey").value || "")
     };
     return p;
@@ -1335,7 +1337,10 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 
   function send(p, onOk, onFail) {
     var ctl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 150000);
+    var timer = setTimeout(function () {
+      if (ctl) ctl.abort();
+      fail("timeout");
+    }, 30000);
     var done = false;
     function ok() { if (done) return; done = true; clearTimeout(timer); onOk(); }
     function fail(why) { if (done) return; done = true; clearTimeout(timer); onFail(why); }
@@ -1347,9 +1352,11 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
         keepalive: true,
         signal: ctl ? ctl.signal : undefined
       }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          if (r.ok && j && (j.success === true || j.success === "true")) ok(); else fail("http_" + r.status);
-        });
+        if (!r.ok || r.status !== 200) return fail("http_" + r.status);
+        return r.json().then(function (j) {
+          if (j && (j.success === true || j.success === "true")) ok();
+          else fail("unconfirmed");
+        }, function () { fail("invalid_json"); });
       }).catch(function () { fail("network"); });
     } catch (e) { fail("exception"); }
   }
@@ -1362,57 +1369,44 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
     if (!name) return showErr("Please add your first name.", $("f-name"));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr("Please enter a valid email so we can send your check.", $("f-email"));
     if (!niche.value) return showErr("Please choose your niche.", niche);
-    if (niche.value === "other" && !val("f-other")) return showErr("Please tell us in a few words what you sell.", other);
 
     // Spam trap: a filled hidden field means a bot. Pretend it worked, send nothing.
     if ($("f-honey").value) { submitted = true; form.reset(); return; }
 
-    var track = niche.value === "video" ? "video_editing" : "other";
+    var country = val("f-country");
+    var instant = niche.value === "remote_editor" && (country === "United States" || country === "Canada");
+    var track = instant ? "video_editing" : "other";
     var p = payload(track);
     submitting = true;
-    submitted = true;
+    attempts++;
+    fallback.hidden = true;
+    submit.textContent = "Sending your Buyer Check…";
+    Array.from(form.elements).forEach(function (field) { field.disabled = true; });
 
-    // Tracking: GA4 + Clarity event, and the X Lead pixel (rmysu / 16frnu) on a real submit only.
-    trk("buyer_check_submit", { niche_track: track, lead_id: LEAD_ID, country: p.country });
-    // Attribution: the Track 1 Stripe button now carries this lead's email and id into Checkout.
-    try { var sc = $("stripe-cta"); if (sc) sc.href = stripeUrl(email, LEAD_ID); } catch (x) {}
-    try { if (window.BCD && window.BCD.xLead) window.BCD.xLead(); } catch (x) {}
+    send(p, function () {
+      submitting = false;
+      submitted = true;
+      if (instant) $("stripe-cta").href = stripeUrl(p.email, p.lead_id);
+      $("check-form-wrap").hidden = true;
+      $(instant ? "result-video" : "result-other").hidden = false;
+      var res = $("check-result");
+      res.hidden = false;
 
-    // Show the result right away, then confirm delivery in the background.
-    $("check-form-wrap").hidden = true;
-    var res = $("check-result");
-    res.hidden = false;
-    var video = track === "video_editing";
-    $("result-video").hidden = !video;
-    $("result-other").hidden = video;
-    var syncEl = $(video ? "sync-video" : "sync-other");
-    try { res.scrollIntoView({ behavior: "smooth", block: "start" }); res.focus({ preventScroll: true }); } catch (x) { res.scrollIntoView(); }
-
-    var slowTimer = setTimeout(function () { if (submitting) syncEl.textContent = "Still saving your details. This can take up to a minute, so keep reading or stay on this page."; }, 8000);
-    var tries = 0, MAX_TRIES = 3, fb = $("fallback");
-    function attempt() {
-      tries++;
-      send(p, function () {
-        clearTimeout(slowTimer);
-        submitting = false;
-        fb.hidden = true;
-        syncEl.textContent = video
-          ? "Your details are saved. Look for your Buyer Check email within an hour."
-          : "Your details are logged. Watch for our email (check spam too).";
-        trk("buyer_check_delivered", { niche_track: track, attempts: tries });
-      }, function (why) {
-        // First failure: show the one-tap email fallback right away, and keep retrying quietly in the background.
-        if (tries === 1) {
-          syncEl.textContent = "";
-          $("fallback-link").href = fallbackHref(p);
-          fb.hidden = false;
-          trk("buyer_check_delivery_failed", { niche_track: track, reason: why });
-        }
-        if (tries < MAX_TRIES) setTimeout(attempt, 4000);
-        else { clearTimeout(slowTimer); submitting = false; }
-      });
-    }
-    attempt();
+      // Count an X Lead (rmysu / 16frnu) only after FormSubmit confirms delivery.
+      trk("buyer_check_submit", { niche_track: track, lead_id: p.lead_id, country: p.country });
+      try { if (window.BCD && window.BCD.xLead) window.BCD.xLead(); } catch (x) {}
+      trk("buyer_check_delivered", { niche_track: track, attempts: attempts });
+      res.focus({ preventScroll: true });
+      res.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, function (why) {
+      submitting = false;
+      Array.from(form.elements).forEach(function (field) { field.disabled = false; });
+      submit.textContent = "Retry Buyer Check";
+      fallback.href = fallbackHref(p);
+      fallback.hidden = false;
+      showErr("We couldn't confirm receipt of your Buyer Check. Please retry or email your details instead.", submit);
+      trk("buyer_check_delivery_failed", { niche_track: track, reason: why });
+    });
   });
 })();
 </script>
