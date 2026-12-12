@@ -359,12 +359,13 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
      query-free URLs before delegated tracking, without canceling native navigation. -->
 <script>
 (function () {
+  // Keep trackPrivateLink above the head analytics script so this capture listener runs first.
   function trackPrivateLink(event) {
     if (event.type === "auxclick" && event.button !== 1) return;
     var link = event.target.closest && event.target.closest("#stripe-cta, #fallback-link");
     if (!link || !link.search) return;
-    event.stopImmediatePropagation();
     if (!window.BCD || !window.BCD.track) return;
+    event.stopImmediatePropagation();
     var params = { link_url: link.href.split("?")[0] };
     if (link.id === "stripe-cta") params.niche_track = link.dataset.bcdTrack;
     window.BCD.track(link.dataset.bcdEvent, params);
@@ -782,7 +783,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           <h2>See buyers in <span class="grad">your niche.</span></h2>
           <p class="sub">It takes about 30 seconds. Video editors and videographers get an instant result. Other niches get an email within 1 business day.</p>
           <ul class="outcomes">
-            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>Your result shows a real buyer post and a suggested way to respond.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>Your result shows real buyer posts and a suggested way to respond to each.</p></div></li>
             <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Another service</h3><p>We check your niche and email you 3 real buyer posts and a yes or no. You’ll only get a checkout link if your niche passes.</p></div></li>
           </ul>
           <p class="note">Optional setup costs $197 USD once for the first 25 clients, then $297 USD. You need your own X account and Grok Premium ($30/month, paid to Grok).</p>
@@ -828,13 +829,21 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <div id="result-video" hidden>
 <span class="eyebrow">Buyer Check result</span>
 <h2>Your niche passes our <span class="grad">30-in-10 Buyer Check.</span></h2>
-<p class="sub">Here is a real post from the US or Canada, published on X within 48 hours of our check, from someone looking for a video editor or videographer. Your bot checks X every weekday for posts like this and drafts the reply. The reply angle is a starting point for the reply your bot drafts and you approve. Public post, checked Dec 11, 2026 at 1:20 PM ET.</p>
-<div class="buyers one" id="buyers" data-refreshed="2026-12-11">
+<p class="sub">These two buyers posted on X within 48 hours of our check on Dec 12, 2026 at 10:06 AM ET. Each example includes a way to start the conversation. Your bot drafts replies for you to review, edit and send yourself.</p>
+<div class="buyers" id="buyers" data-refreshed="2026-12-12">
 <article class="buyer">
-<header><b>@echrstian</b><span>Dec 10, 3:21 PM ET</span></header>
+<header><b>@echrstian</b><span>Dec 10, 2026 at 3:21 PM ET</span></header>
+<p class="angle">3,031 followers · 3 replies when checked</p>
 <blockquote>&ldquo;We&rsquo;re hiring: Wedding &amp; Event Photo Editor (Remote), Behind-the-Scenes Videographer, Video &amp; Social Content Editor (Remote)&hellip;&rdquo;</blockquote>
-<p class="angle"><b>Reply angle:</b> A Toronto photo and video studio (Omilia Visuals) hiring a remote video and social content editor and a behind-the-scenes videographer on freelance terms. Apply through the careers link in the post (applications close Dec 15), then reply with one short social cut built from event footage. 1 reply when checked.</p>
+<p class="angle"><b>Reply angle:</b> A Toronto photo and video studio (Omilia Visuals) hiring a remote video and social content editor and a behind-the-scenes videographer on freelance terms. Apply through the careers link in the post (applications close Dec 15), then reply with one short social cut built from event footage.</p>
 <a class="vlink" href="https://x.com/echrstian/status/2131122049175245060" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
+</article>
+<article class="buyer">
+<header><b>@shezabubadino</b><span>Dec 10, 2026 at 7:54 PM ET</span></header>
+<p class="angle">Shez · Melbourne, Australia · 4,395 followers · 7 replies when checked</p>
+<blockquote>&ldquo;I am looking for an experienced video editor to join the team! You'll be editing my Warframe playthrough.&rdquo;</blockquote>
+<p class="angle"><b>Reply angle:</b> Suggest trimming repeated missions while keeping the best reactions. Ask Shez whether the edit should follow the full story or focus on highlights.</p>
+<a class="vlink" href="https://x.com/shezabubadino/status/2131190766659829930" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
 </article>
 </div>
 <div class="rcta">
@@ -1111,7 +1120,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
     }, {rootMargin:"0px 0px 35px"});
     document.querySelectorAll(".reveal").forEach(el => once.observe(el));
 
-    // Show the mobile shortcut between sections, away from forms, results, and other CTAs.
+    // Watch the whole Buyer Check section, never individual buttons in hidden result panels.
     const dock = document.querySelector(".dock"), visible = new Set();
     const watched = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -1120,7 +1129,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       }
       dock.hidden = visible.size > 0;
     }, {rootMargin:"64px 0px"});
-    document.querySelectorAll(".hero,#niche-check,.closing,.bottom,main .btn").forEach(el => watched.observe(el));
+    document.querySelectorAll(".hero,#niche-check,.closing,.bottom").forEach(el => watched.observe(el));
   } else update();
 })();
 </script>
