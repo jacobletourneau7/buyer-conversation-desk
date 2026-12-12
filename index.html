@@ -182,7 +182,7 @@ h3{font-size:clamp(18px,1.6vw,21px);line-height:1.28;letter-spacing:-.03em;font-
 .sub{margin-top:19px}
 .sub b,.terms-copy b,.price b{color:#f2efff;font-weight:610}
 .sub+.btn,.sample-cta,.price .btn,.closing .btn{margin-top:28px}
-.text-link,.vlink,.fnote a{color:#c4adff;font-size:15px;font-weight:550;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px}
+.text-link,.fnote a{color:#c4adff;font-size:15px;font-weight:550;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px}
 .text-link .icon{width:17px;height:17px}
 .panel,.nform,.result{border:1px solid #d0cdff2b;border-radius:var(--radius);background:var(--paper);padding:clamp(20px,3vw,42px);box-shadow:0 15px 44px #0002}
 .steps,.outcomes,.sd-items{list-style:none;padding:0}
@@ -253,6 +253,12 @@ h3{font-size:clamp(18px,1.6vw,21px);line-height:1.28;letter-spacing:-.03em;font-
 }
 @media(max-width:370px){.mailhead span{font-size:11px}.tally{font-size:12px}.sd-meta{font-size:12px}.outcomes li{gap:12px}}
 /* Buyer Check and results */
+#buyers{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,64px);margin-bottom:clamp(38px,5.2vw,74px)}
+#buyers h2{gap:10px;font-size:clamp(21px,2vw,26px);letter-spacing:-.035em}
+#buyers .i-refresh{color:var(--accent)}
+#buyers .sub{max-width:740px;margin-top:10px}
+#buyers .btn{flex:none;padding-inline:min(4vw,24px)}
+#buyers:has(+ #niche-check #check-form-wrap[hidden]){display:none}
 #niche-check{background:radial-gradient(ellipse at 65% 20%,#36236755,transparent 60%),#0d0e1a;scroll-margin-top:0}
 #niche-check .section{padding-block:clamp(38px,5.2vw,74px)}
 .nform{position:relative;padding:clamp(18px,2.4vw,34px)}
@@ -281,20 +287,13 @@ option{color:#f4f3ff}
 .pass-sample strong{color:var(--text);font-weight:620}
 .rcta .btn{width:min(100%,420px);padding-inline:12px}
 .rcta .fnote{text-wrap:balance}
-.buyers{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,249px),1fr));text-align:left;margin:22px auto}
-.buyers.one{max-width:740px}
-.buyer,.fallback{padding:clamp(15px,2.2vw,30px);background:#1b1b30;border:1px solid #ffffff21;border-radius:16px;overflow-wrap:anywhere}
-.buyer header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-size:14px}
-.buyer header span,.angle{color:var(--muted);font-size:14px}
-.buyer blockquote,.buyer .request{margin:15px 0}
-.buyer .vlink{margin-top:6px}
 .sync{color:#97e7d1}
-.fallback{margin-top:22px}
+.fallback{margin-top:22px;padding:clamp(15px,2.2vw,30px);background:#1b1b30;border:1px solid #ffffff21;border-radius:16px;overflow-wrap:anywhere}
 .fallback .btn{margin-top:12px}
 /* Offer, terms and questions */
 .offer{grid-template-columns:minmax(0,1fr)}
 .offer .outcomes{margin-bottom:0}
-.price{background:radial-gradient(ellipse at 0% 0%,#4129696b,transparent 77%),#151426;border-color:#a589ed61}
+.price,#buyers{background:radial-gradient(ellipse at 0% 0%,#4129696b,transparent 77%),#151426;border-color:#a589ed61}
 .price h2{font-size:clamp(60px,6vw,80px);color:#d2bdff;line-height:1.05}
 .price h2 span{font-size:22px;letter-spacing:-.025em;color:#d8ccf3}
 .price p:not(.eyebrow){margin-top:14px}
@@ -328,6 +327,7 @@ footer>p{margin-bottom:10px}
  html{scroll-padding-bottom:86px}
 }
 @media(max-width:849px){
+ #buyers{max-width:610px;flex-direction:column;align-items:stretch}
  .check.split{gap:16px}
  .check>div:first-child{display:contents}
  .check .eyebrow,.check .sub{margin:0}
@@ -786,6 +786,14 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
     </figure>
   </section>
 
+  <section class="wrap panel" id="buyers">
+    <div>
+      <h2 class="row"><svg aria-hidden="true" class="icon i-refresh" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-5.7L21 8m0-5v5h-5m5 5a9 9 0 0 1-15 5.7L3 16m0 5v-5h5"/></svg>Live Weekday Refresh</h2>
+      <p class="sub">We only showcase verified buyer posts under 48 hours old. Fresh buyer posts are pulled live every weekday morning — run a free Buyer Check below to see who is actively hiring in your niche right now.</p>
+    </div>
+    <a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="buyers">Run a free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </section>
+
   <section id="niche-check" class="band check-sec" data-bcd-section="buyer_check_form">
     <div class="wrap section" data-clarity-mask="true">
       <div class="check split" id="check-form-wrap">
@@ -794,7 +802,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           <h2>See buyers in <span class="grad">your niche.</span></h2>
           <p class="sub">It takes about 30 seconds. Video editors and videographers get an instant result. Other niches get an email within 1 business day.</p>
           <ul class="outcomes">
-            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>See one verified buyer post on X and a suggested reply.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Video editing or videography</h3><p>See a sample buyer request and a drafted reply.</p></div></li>
             <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Another service</h3><p>We check your niche and email you 3 real buyer posts and a yes or no. You’ll only get a checkout link if your niche passes.</p></div></li>
           </ul>
           <p class="note">Optional setup costs $197 USD once for the first 25 clients, then $297 USD. You need your own X account and Grok Premium ($30/month, paid to Grok).</p>
@@ -855,16 +863,6 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <p class="fnote">One-time setup for the first 25 clients, then $297 USD. Grok Premium is separate ($30/month, paid to Grok).<br>30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back.</p>
 </div>
 <p class="fnote sync" id="sync-video" aria-live="polite">Saving your details&hellip;</p>
-<p class="sub">Here’s one verified buyer post from X. Your bot drafts a reply for you to review, edit and send.</p>
-<div class="buyers one" id="buyers" data-refreshed="2026-12-12">
-<article class="buyer">
-<header><b>@echrstian</b><span>Checked Dec 12, 2026 at 10:06 AM ET</span></header>
-<p class="angle">Omilia Visuals · Toronto, Ontario, Canada</p>
-<p class="request">On Dec 10, 2026, the studio posted that it needed a remote editor for social videos and a videographer to film behind the scenes at events.</p>
-<p class="angle"><b>Suggested reply</b><br>&ldquo;Would you like to see a short event reel that pairs each finished shot with a behind-the-scenes clip?&rdquo;</p>
-<a class="vlink" href="https://x.com/echrstian/status/2131122049175245060" target="_blank" rel="noopener" data-bcd-event="outbound_x">View post on X</a>
-</article>
-</div>
 </div>
 <div id="result-other" hidden>
 <span class="eyebrow">Buyer Check received</span>
