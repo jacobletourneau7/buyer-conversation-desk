@@ -1273,7 +1273,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 
       trk("buyer_check_submit", { niche_track: track, lead_id: p.lead_id, country: p.country });
       // Only a qualifying request with a boolean success flag counts as an X Lead.
-      if (instant && receipt.success === true) {
+      if (instant && (receipt.success === true || receipt.success === "true")) {
         try { if (window.BCD && window.BCD.xLead) window.BCD.xLead(); } catch (x) {}
       }
       trk("buyer_check_requested", { niche_track: track, attempts: attempts });
