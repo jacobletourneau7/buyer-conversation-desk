@@ -99,6 +99,7 @@ h1 .grad{display:block;width:fit-content;margin:auto}
 .hero-sample>div{padding:clamp(14px,3.6vw,24px) clamp(16px,4.5vw,28px)}
 .hero-sample dt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;line-height:1.35;letter-spacing:-.02em}
 .hero-sample dt span{margin-left:auto;font-size:12px;font-weight:440;color:var(--muted);letter-spacing:0}
+@media(max-width:340px){.hero-sample dt{gap:6px}}
 .hero-sample dd{font-size:clamp(16px,4.2vw,18px);line-height:1.43;margin-top:7px;text-wrap:balance}
 .hero-reply{border-top:1px solid #c0a4ff3b;background:linear-gradient(115deg,#6e42d83b,#9263ff12)}
 .hero-reply dt{color:#d1bcff}
@@ -176,7 +177,7 @@ h3{font-size:clamp(18px,1.6vw,21px);line-height:1.28;letter-spacing:-.03em;font-
  #faq,#guarantee{align-items:start}
 }
 @media(max-width:849px){.section{max-width:610px}.split .btn,#how .btn,.closing .btn{width:100%}}
-/* Sample digest */
+/* Daily digest */
 #examples{display:grid;gap:5px;margin-top:24px}
 #examples button{padding:13px 16px;gap:14px;width:100%;text-align:left;border:1px solid transparent;border-radius:10px;font-weight:550;font-size:16px;color:#c5c6d8}
 #examples button:hover{background:#ffffff06}
@@ -260,7 +261,7 @@ option{color:#f4f3ff}
 .pass-sample dd+dt{margin-top:12px}
 .pass-sample p{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:#d4d3e4}
 .pass-sample strong{color:var(--text);font-weight:620}
-.rcta .btn{width:min(100%,420px);padding-inline:12px}
+.rcta .text-link{margin-top:0;text-wrap:balance;text-decoration:underline;text-underline-offset:3px}
 .rcta .fnote{text-wrap:balance}
 .nform .btn:disabled{cursor:wait;opacity:.75}
 #fallback-link{display:block;text-align:center;margin-top:12px;text-decoration:underline}
@@ -271,6 +272,8 @@ option{color:#f4f3ff}
 .price h2{font-size:clamp(60px,6vw,80px);color:#d2bdff;line-height:1.05}
 .price h2 span{font-size:22px;letter-spacing:-.025em;color:#d8ccf3}
 .price p:not(.eyebrow){margin-top:14px}
+.price ul{margin-top:14px;padding-left:1.2em;color:var(--muted);font-size:clamp(15px,1.25vw,17px);line-height:1.66}
+.price li::marker{color:var(--accent)}
 .price hr{height:1px;background:var(--rule);border:none;margin:25px 0}
 .price .text-link{display:flex;margin:10px auto 0;font-size:14px;text-align:center}
 #guarantee h2{font-size:clamp(28px,2.85vw,40px);line-height:1.22;letter-spacing:-.044em;text-wrap:pretty}
@@ -721,7 +724,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 </svg><span>Buyer Conversation Desk</span></a>
     <nav aria-label="Main" id="menu">
       <a href="#how">How it works</a>
-      <a href="#sample-digest">Sample digest</a>
+      <a href="#sample-digest">Inside a digest</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -741,12 +744,12 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 
       <dl class="hero-sample">
         <div>
-          <dt><svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-7-6.1 7H1.6l7.8-8.9L1.2 2h7l4.8 6.4ZM17.7 20h1.9L7.1 3.9H5.2Z"/></svg>Sample Buyer Post <span>Illustrative</span></dt>
-          <dd>“Looking for a freelance video editor for weekly YouTube &amp; podcast clips — ongoing monthly work.”</dd>
+          <dt><svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-7-6.1 7H1.6l7.8-8.9L1.2 2h7l4.8 6.4ZM17.7 20h1.9L7.1 3.9H5.2Z"/></svg>Real X post <span>Dec 12 · handle redacted</span></dt>
+          <dd>“Looking for a YouTube editor who can turn my stream VODs into entertaining videos…”</dd>
         </div>
         <div class="hero-reply">
           <dt><svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-7 6 7 6M2 11h12a7 7 0 0 1 7 7v1"/></svg>Drafted Reply</dt>
-          <dd>“How many clips do you need per episode? I'd start each one with the strongest moment so it works even for someone who hasn't seen the full conversation.”</dd>
+          <dd>“I’d open each YouTube video with your best reaction, then cut back to what sparked it in the VOD.”</dd>
         </div>
       </dl>
 
@@ -791,9 +794,9 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   <section id="sample-digest" aria-labelledby="sd-title" data-bcd-section="sample_digest" class="band">
     <div class="wrap section split">
       <div class="reveal">
-        <p class="eyebrow">Sample digest</p>
+        <p class="eyebrow">Daily digest</p>
         <h2 id="sd-title">A look inside <span class="grad">your inbox.</span></h2>
-        <p class="sub">Three public requests from December 10, 2026. See why each person was looking for an editor and how you could start the conversation.</p>
+        <p class="sub">Real public posts from Dec 10–12, 2026 (handles redacted). Explore three from Dec 10 to see why each buyer needs an editor and how you could reply.</p>
         <div id="examples" hidden role="group" aria-label="Choose a buyer post">
           <button type="button" aria-controls="casting" aria-pressed="true"><span>01</span> Casting highlight reel <svg aria-hidden="true" class="icon i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
           <button type="button" aria-controls="gaming" aria-pressed="false"><span>02</span> Gaming clips <svg aria-hidden="true" class="icon i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -802,7 +805,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
         <div class="sample-cta"><a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="sample_digest">Get my free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </div>
       <div class="mail panel reveal">
-        <div class="mailhead row"><svg aria-hidden="true" class="icon i-send" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg> <strong>Video editing</strong><span>Sample digest</span></div>
+        <div class="mailhead row"><svg aria-hidden="true" class="icon i-send" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg> <strong>Video editing</strong><span>Daily digest</span></div>
         <p class="mail-title">Your buyer digest <span>· 3 buyers found on X</span></p>
         <ol class="sd-items">
 <li class="sd-item" id="casting">
@@ -824,8 +827,8 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <div class="sd-draft"><span class="sd-dl">Draft reply for you to review</span><div class="sd-reply">Editing across niches, the pacing changes more than the style: fast cuts for entertainment, cleaner pacing for education or business. Which niches are you focused on? I edit short-form and can share samples from a few.</div></div>
 </li>
 </ol>
-        <p class="tally">Day 1 of 10 <span>3 found today · 3 of 30 total</span></p>
-        <p class="note">Sample digest for illustration. Initials stand in for names. Drafts are examples. You decide what to send.</p>
+        <p class="tally">Day 1 of 10 <span>3 found Dec 10 · 3 of 30 total</span></p>
+        <p class="note">Initials stand in for names. Each draft is tailored to the post. You decide what to send.</p>
       </div>
     </div>
   </section>
@@ -839,7 +842,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="proof">Get my free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
     <figure class="evidence reveal">
-      <a class="enlarge" href="assets/demo-run.webp" target="_blank" rel="noopener" aria-label="Open the five sample posts at full size">
+      <a class="enlarge" href="assets/demo-run.webp" target="_blank" rel="noopener" aria-label="Open the five public posts at full size">
         <picture>
           <source media="(max-width:540px)" srcset="assets/demo-run-mobile.webp" width="828" height="1934">
           <img src="assets/demo-run.webp" width="1600" height="1631" loading="lazy" decoding="async" alt="Demo run showing five requests for help editing video, including a YouTube channel, short clips and sports content.">
@@ -852,7 +855,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   <section class="wrap panel" id="buyers">
     <div>
       <h2 class="row"><svg aria-hidden="true" class="icon i-refresh" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-5.7L21 8m0-5v5h-5m5 5a9 9 0 0 1-15 5.7L3 16m0 5v-5h5"/></svg>Live Weekday Refresh</h2>
-      <p class="sub">We only showcase verified buyer posts under 48 hours old. Fresh buyer posts are pulled live every weekday morning — run a free Buyer Check below to see who is actively hiring in your niche right now.</p>
+      <p class="sub">Your Buyer Check pulls fresh buyer posts from the last 48 hours. Run a free Buyer Check below to see who is hiring in your niche right now.</p>
     </div>
     <a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="buyers">Run a free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </section>
@@ -865,7 +868,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           <h2>See buyers in <span class="grad">your niche.</span></h2>
           <p class="sub">The form takes about 30 seconds. Your service and country determine how we check for buyers.</p>
           <ul class="outcomes">
-            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Remote video editors in the US or Canada</h3><p>Select your country for an instant result, a sample buyer request and a drafted reply.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Remote video editors in the US or Canada</h3><p>Select your country to see a real buyer post and a drafted reply right away. We’ll email your 3 fresh leads within an hour.</p></div></li>
             <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Everyone else</h3><p>For local videography, other services or a country outside the US or Canada, we’ll email you within an hour. We’ll also review your request if you leave your country blank.</p></div></li>
           </ul>
           <p class="note">Optional setup costs $197 USD once for the first 25 clients, then $297 USD. You need your own X account and Grok Premium ($30/month, paid to Grok).</p>
@@ -911,20 +914,21 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 
       <div class="glass result" id="check-result" tabindex="-1" hidden>
 <div id="result-video" hidden>
-<span class="eyebrow">Buyer Check result</span>
-<h2>Your niche passes our <span class="grad">30-in-10 Buyer Check.</span></h2>
+<span class="eyebrow">Request received</span>
+<h2>Your Buyer Check is on its way — <span class="grad">judge your 3 real leads first.</span></h2>
+<p class="sub">Within an hour, we’ll email you 3 fresh buyer posts and a reply idea tailored to each. See if the work fits before you decide on setup.</p>
 <div class="rcta">
 <article class="sd-draft pass-sample">
-<h3>Sample Buyer + Drafted Reply <span>(Illustrative example)</span></h3>
+<h3>Real Buyer Post + Drafted Reply <span>Dec 11 · handle redacted</span></h3>
 <dl>
 <dt>Buyer request</dt>
-<dd>“Looking for a freelance video editor for weekly YouTube &amp; podcast clips — ongoing monthly work.”</dd>
+<dd>“Looking for a video editor for a short term paid gig starting asap.”</dd>
 <dt>Drafted reply</dt>
-<dd>“How many clips do you need per episode? I'd start each one with the strongest moment so it works even for someone who hasn't seen the full conversation.”</dd>
+<dd>“How much footage do you have, and when’s the first cut due? I can confirm my rate and turnaround from there.”</dd>
 </dl>
-<p><strong>You review and send every reply.</strong> Your custom check with 3 fresh buyer posts + tailored reply angles for your niche will reach your inbox <strong>within an hour.</strong></p>
+<p><strong>You review and send every reply.</strong> Nothing goes out automatically.</p>
 </article>
-<a class="btn" id="stripe-cta" target="_blank" rel="noopener" data-bcd-event="click_stripe_checkout" data-bcd-track="video_editing">Get my bot set up: $197 USD</a>
+<a class="text-link" id="stripe-cta" target="_blank" rel="noopener" data-bcd-event="click_stripe_checkout" data-bcd-track="video_editing">Already ready for your daily weekday shortlist? Lock in founder setup ($197)</a>
 <p class="fnote">One-time setup for the first 25 clients, then $297 USD. Grok Premium is separate ($30/month, paid to Grok).<br>30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back.</p>
 </div>
 </div>
@@ -965,6 +969,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <section id="get" data-bcd-section="what_you_get">
         <p class="eyebrow">What you get</p>
         <h2>One setup. <span class="grad">Every weekday.</span></h2>
+        <p class="sub">Answer five questions by email. We set up your bot, tune the search to your niche and tailor each reply to the buyer’s post and your voice.</p>
         <ul class="outcomes">
           <li class="reveal"><svg aria-hidden="true" class="icon i-inbox" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 3-8h12l3 8v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm0 0h5l2 3h4l2-3h5"/></svg><div><h3>Daily buyer digest</h3><p>At least 3 real buyer posts each weekday, why each fits and a reply you can edit.</p></div></li>
           <li class="reveal"><svg aria-hidden="true" class="icon i-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11c0 5-4.2 9-9.4 9-1.6 0-3-.3-4.4-1L2 21l1.5-5A8.6 8.6 0 0 1 2 11a9.5 9 0 0 1 19 0ZM7 10h9m-9 4h5"/></svg><div><h3>Follow-ups in your voice</h3><p>A voice guide and DM drafts for when someone replies or invites a message.</p></div></li>
@@ -976,6 +981,15 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
         <p class="eyebrow">Founding price</p>
         <h2>$197 <span>USD</span></h2>
         <p>One-time setup for the first 25 clients, then $297 USD. Only pay if your niche passes and you decide to go ahead.</p>
+        <hr>
+        <h3>Included bonuses</h3>
+        <ul>
+          <li>Reply guide in your voice</li>
+          <li>Follow-up drafts for DMs</li>
+          <li>Monday check-in review</li>
+          <li>One filter adjustment in your first 14 days</li>
+          <li>Safe-reply rules</li>
+        </ul>
         <hr>
         <h3>What you’ll need</h3>
         <p>Your own X account and <b>Grok Premium ($30/month, paid to Grok)</b>. The setup keeps Grok usage low. You connect X yourself and keep your passwords private.</p>
@@ -993,7 +1007,8 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <p class="sub">Setup requires Grok Premium ($30/month, paid separately to Grok).</p>
     </div>
     <div class="terms-copy">
-      <p><b>One buyer means one post.</b> A real person publicly asked for your service within the last 48 hours, in your region and language. A reply must be drafted in your digest. We don’t guarantee replies, clients, sales or income.</p>
+      <p><b>One buyer means one qualifying post.</b> For video editing, that’s an active public X post from a creator, brand, founder or agency looking to hire a video editor. We exclude repost spam, bots, and unpaid or exposure-only requests.</p>
+      <p>The post must be from the last 48 hours, match your service, region and language, and appear in your digest with a reply tailored to that post. We don’t guarantee replies, clients, sales or income.</p>
       <p><b>When it starts.</b> Delivery is the day your bot goes live. Add it and connect X within 7 days of delivery, then keep the digests running. Every Monday through Friday counts, including holidays.</p>
       <p><b>How to claim.</b> Reply “refund” with your digests within 14 days after your 10th weekday. Valid claims are refunded in full to the original payment method within 5 business days.</p>
     </div>
