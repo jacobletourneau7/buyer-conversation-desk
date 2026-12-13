@@ -5,17 +5,17 @@
 <meta name="google-site-verification" content="2R9T2RrOC01aP93Whi5mbvHXUMbyQW_byG0VHuInSIw" />
 <meta name="msvalidate.01" content="65DDA1B02833EA373A13E2FF274828C7" />
 <title>Buyer Conversation Desk: your buyers are already posting</title>
-<meta name="description" content="Every weekday your own Grok Bot finds at least 3 real people on X asking for what you sell and drafts the reply. You approve and send. Free niche check first. 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back. Setup requires Grok Premium ($30/month, paid separately to Grok).">
+<meta name="description" content="Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit. You approve and send. Free niche check first. 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back. Setup requires Grok Premium ($30/month, paid separately to Grok).">
 <meta name="theme-color" content="#070810">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Buyer Conversation Desk: your buyers are already posting">
-<meta property="og:description" content="Your own Grok Bot finds at least 3 real people on X asking for what you sell every weekday and drafts the reply. You approve and send. Free niche check first.">
+<meta property="og:description" content="Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit. You approve and send. Free niche check first.">
 <meta property="og:url" content="https://buyerconvodesk.com/">
 <link rel="canonical" href="https://buyerconvodesk.com/">
 <meta property="og:image" content="https://buyerconvodesk.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Buyer Conversation Desk: Your buyers are already posting. Every weekday, your own Grok Bot finds 3+ real people on X asking for what you sell and drafts the reply.">
+<meta property="og:image:alt" content="Buyer Conversation Desk: Your buyers are already posting. Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BuyerConvoDesk">
 <!-- Link preview uses the custom domain buyerconvodesk.com. -->
@@ -369,7 +369,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   // IDs. A placeholder ID is never loaded.
   var GA_ID = "G-31081GTQYJ";
   var CLARITY_ID = "zr4xw27kij";
-  // X Pixel (ads account 18ce55yupxs): PageView tag rmyst (event 16frnt), Buyer Check click tag rmysu (event 16frnu).
+  // X Pixel (ads account 18ce55yupxs): PageView tag rmyst (event 16frnt), qualified Buyer Check Lead tag rmysu (event 16frnu).
   var X_PIXEL_PAGEVIEW = "rmyst";
   var X_PIXEL_BUYER_CHECK = "rmysu";
   var STORE_KEY = "bcd_attribution";
@@ -528,7 +528,6 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 
     // Buyer Check CTAs (in-page links to the form) and the form's send buttons.
     if (explicit === "click_buyer_check" || (href === "#niche-check")) {
-      // The X Lead pixel (rmysu / 16frnu) now fires only on a real form submit, not on CTA clicks.
       track("click_buyer_check", { cta_location: el.getAttribute("data-bcd-cta") || "unknown", link_text: text });
       return;
     }
@@ -641,14 +640,14 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       "provider": {
         "@id": "https://buyerconvodesk.com/#organization"
       },
-      "description": "Buyer Conversation Desk sets up a Grok Bot for freelance video editors and videographers. Each weekday, it finds buyer requests in public X posts and drafts replies for you to review and send. Connecting your X account is optional. Start with a free Buyer Check.",
+      "description": "Buyer Conversation Desk sets up a Grok Bot for freelance video editors and videographers. Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit. Connecting your X account is optional. Start with a free Buyer Check.",
       "offers": {
         "@type": "Offer",
         "name": "10-Weekday Guided Launch",
         "url": "https://buyerconvodesk.com/#pricing",
         "price": 197,
         "priceCurrency": "USD",
-        "description": "One-time setup costs $197 USD for the first 25 clients, then $297 USD. We confirm real buyers in your niche before payment. Together we activate your bot and review your first live digest on Day 1, tune your search filters to the leads you want most on Day 3 and settle your 30-buyer guarantee tally on Day 10. You need Grok Premium ($30/month, paid to Grok). Your bot reads public X posts without a linked account. You can copy drafts and send them directly on X or connect X for 1-tap reply drafts."
+        "description": "One-time setup costs $197 USD for the first 25 clients, then $297 USD. You pay only after we confirm fit and hold your launch slot. Together we activate your bot and review your first live digest on Day 1, tune your search filters to the leads you want most on Day 3 and settle your 30-buyer guarantee tally on Day 10. You need Grok Premium ($30/month, paid to Grok). Your bot reads public X posts without a linked account. You can copy drafts and send them directly on X."
       }
     },
     {
@@ -674,7 +673,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           "name": "What is “my own Grok Bot”? Do I need Grok Premium?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We set up a bot in your own Grok account to find buyers in your niche. It reads public X posts and drafts replies without access to your X account. You need Grok Premium ($30/month, paid to Grok)."
+            "text": "We set up a bot in your own Grok account to find buyers in public X posts without access to your X account. Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit. You need Grok Premium ($30/month, paid to Grok)."
           }
         },
         {
@@ -682,7 +681,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           "name": "Do I need to connect my X account or share my password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You never share your password. Connecting X is optional. You can copy each draft and send it directly on X, or link your account yourself for 1-tap reply drafts."
+            "text": "You never share your password. Connecting X is optional. You can copy each draft and send it directly on X."
           }
         },
         {
@@ -698,7 +697,15 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           "name": "Can't I just ask my own Grok Bot to do this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free Buyer Check."
+            "text": "You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. The Buyer Check is free. You pay only after we confirm fit and hold your launch slot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you count buyers and weekdays for the 30-in-10 Guarantee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One buyer means one distinct person or business publicly hiring for your service within the last 48 hours, in your region and language. Several posts from the same buyer count once. Activate your bot within 7 days of setup handoff. Day 1 is the day it goes live and sends your first weekday digest. Every Monday through Friday counts, including holidays."
           }
         },
         {
@@ -742,7 +749,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <div class="pitch">
         <p class="audience">Video editors &amp; videographers</p>
         <h1>See who's looking for a <span class="grad">video editor on X.</span></h1>
-        <p class="lead">Every weekday, get real buyer posts and a reply drafted for each. You review and send.</p>
+        <p class="lead">Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit.</p>
       </div>
 
       <dl class="hero-sample">
@@ -783,7 +790,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <li class="reveal">
         <span class="badge"><svg aria-hidden="true" class="icon i-list" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m0 0V2h8v4H8zM8 12h8m-8 4h5"/></svg></span>
         <h3>Get your own Grok Bot</h3>
-        <p>If you go ahead, pay once and answer five questions by email. Your bot reads public X posts without needing access to your X account.</p>
+        <p>After we confirm fit and hold your launch slot, you pay once and answer five questions by email. Your bot reads public X posts without needing access to your X account.</p>
       </li>
       <li class="reveal">
         <span class="badge"><svg aria-hidden="true" class="icon i-edit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5m-14 4L16 3q2-2 4 0l1 1q2 2 0 4L10 19l-7 2zM14 21h7"/></svg></span>
@@ -871,10 +878,10 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
           <h2>See buyers in <span class="grad">your niche.</span></h2>
           <p class="sub">The form takes about 30 seconds. Your service and country determine how we check for buyers.</p>
           <ul class="outcomes">
-            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Remote video editors in the US or Canada</h3><p>Select your country to see a real buyer post and a drafted reply right away. We’ll email your 3 fresh leads within an hour.</p></div></li>
-            <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Everyone else</h3><p>For local videography, other services or a country outside the US or Canada, we’ll email you within an hour. We’ll also review your request if you leave your country blank.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg><div><h3>Remote video editors in the US or Canada</h3><p>Select your country to see a real buyer post and a drafted reply right away. We’ll email your 3 fresh leads within an hour between 9 AM and 9 PM ET, 7 days a week. Outside those hours, they’ll arrive the next morning.</p></div></li>
+            <li><svg aria-hidden="true" class="icon i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 1 0 16 0Zm-2 6 6 6M7 10h6m-3-3v6"/></svg><div><h3>Everyone else</h3><p>For local videography, other services or a country outside the US or Canada, we’ll email you within an hour between 9 AM and 9 PM ET. We’ll also review your request if you leave your country blank.</p></div></li>
           </ul>
-          <p class="note">The optional 10-Weekday Guided Launch costs $197 USD once for the first 25 clients, then $297 USD. You need Grok Premium ($30/month, paid to Grok). Connecting X is optional.</p>
+          <p class="note">The optional 10-Weekday Guided Launch costs $197 USD once for the first 25 clients, then $297 USD. You pay only after we confirm fit and hold your launch slot. You need Grok Premium ($30/month, paid to Grok). Connecting X is optional.</p>
           <a class="text-link" href="#privacy">How we use your information <svg aria-hidden="true" class="icon i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
         </div>
         <form class="nform" id="nform">
@@ -919,7 +926,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <div id="result-video" hidden>
 <span class="eyebrow">Request received</span>
 <h2>Your Buyer Check is on its way — <span class="grad">judge your 3 real leads first.</span></h2>
-<p class="sub">Within an hour, we’ll email you 3 fresh buyer posts and a reply idea tailored to each. See if the work fits before you decide on setup.</p>
+<p class="sub">Within an hour (9 AM–9 PM ET, 7 days a week), we'll email you 3 fresh buyer posts and a reply idea tailored to each. Outside those hours, they'll arrive the next morning.</p>
 <div class="rcta">
 <article class="sd-draft pass-sample">
 <h3>Real Buyer Post + Drafted Reply <span>Dec 11 · handle redacted</span></h3>
@@ -931,14 +938,14 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 </dl>
 <p><strong>You review and send every reply.</strong> Nothing goes out automatically.</p>
 </article>
-<a class="text-link" id="stripe-cta" target="_blank" rel="noopener" data-bcd-event="click_stripe_checkout" data-bcd-track="video_editing">Already ready for your daily weekday shortlist? Lock in founder setup ($197)</a>
-<p class="fnote">The 10-Weekday Guided Launch is a one-time purchase. After the first 25 clients, the price rises to $297 USD. Grok Premium is separate ($30/month, paid to Grok).<br>30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back.</p>
+<p>Review your three matches first, then reply to the email with the one you'd pursue. We'll confirm fit and your start date before you pay.</p>
+<p class="fnote">The 10-Weekday Guided Launch costs $197 USD once for the first 25 clients, then $297 USD. You pay only after we confirm fit and hold your launch slot. Grok Premium is separate ($30/month, paid to Grok).<br>30-in-10 Guarantee: 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back.</p>
 </div>
 </div>
 <div id="result-other" hidden>
 <span class="eyebrow">Buyer Check received</span>
 <h2>Your request is in <span class="grad">manual review.</span></h2>
-<p class="sub">We'll check real buyer posts for your niche and location and email you within an hour.</p>
+<p class="sub">We'll check real buyer posts for your niche and location and email you within an hour between 9 AM and 9 PM ET.</p>
 <p class="fnote">Setup requires Grok Premium ($30/month, paid separately to Grok).</p>
 </div>
 </div>
@@ -974,13 +981,13 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
         <h2>Your first <span class="grad">10 weekdays.</span></h2>
         <p class="sub">Answer five questions by email. We set up your bot, tune the search to your niche and tailor each reply to the buyer’s post and your voice.</p>
         <ol class="sub launch">
-          <li><b>Pre-payment lead-fit check</b> Before you pay, we confirm that real buyers in your niche are hiring.</li>
+          <li><b>Pre-payment lead-fit check</b> You pay only after we confirm fit and hold your launch slot.</li>
           <li><b>Day 1</b> We activate your bot and review your first live digest together.</li>
           <li><b>Day 3</b> We tune your search filters based on the leads you want most.</li>
           <li><b>Day 10</b> We settle your 30-buyer guarantee tally together.</li>
         </ol>
         <ul class="outcomes">
-          <li class="reveal"><svg aria-hidden="true" class="icon i-inbox" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 3-8h12l3 8v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm0 0h5l2 3h4l2-3h5"/></svg><div><h3>Daily buyer digest</h3><p>At least 3 real buyer posts each weekday, why each fits and a reply you can edit.</p></div></li>
+          <li class="reveal"><svg aria-hidden="true" class="icon i-inbox" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 3-8h12l3 8v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm0 0h5l2 3h4l2-3h5"/></svg><div><h3>Daily buyer digest</h3><p>Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit.</p></div></li>
           <li class="reveal"><svg aria-hidden="true" class="icon i-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11c0 5-4.2 9-9.4 9-1.6 0-3-.3-4.4-1L2 21l1.5-5A8.6 8.6 0 0 1 2 11a9.5 9 0 0 1 19 0ZM7 10h9m-9 4h5"/></svg><div><h3>Follow-ups in your voice</h3><p>A voice guide and DM drafts for when someone replies or invites a message.</p></div></li>
           <li class="reveal"><svg aria-hidden="true" class="icon i-shield" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4.4 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5q4.6 0 9-3Zm-4 10 2.6 2.6 5.6-5.7"/></svg><div><h3>Safe-Reply Rules</h3><p>A one-page sheet for tailoring each reply, keeping links out of your opener and knowing when to stop.</p></div></li>
           <li class="reveal"><svg aria-hidden="true" class="icon i-calendar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><div><h3>Monday review</h3><p>A weekly look at what’s working, plus one free round of changes during your first 14 days.</p></div></li>
@@ -989,7 +996,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <section id="pricing" data-bcd-section="pricing" class="panel price reveal">
         <p class="eyebrow">10-Weekday Guided Launch</p>
         <h2>$197 <span>USD</span></h2>
-        <p>One-time setup for the first 25 clients, then $297 USD. Only pay if your niche passes and you decide to go ahead.</p>
+        <p>One-time setup for the first 25 clients, then $297 USD. You pay only after we confirm fit and hold your launch slot.</p>
         <hr>
         <h3>Included bonuses</h3>
         <ul>
@@ -1001,7 +1008,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
         </ul>
         <hr>
         <h3>What you’ll need</h3>
-        <p>You need <b>Grok Premium ($30/month, paid to Grok)</b>. Your bot reads public X posts without linking your account. Connect X only if you want 1-tap reply drafts. Otherwise, copy each draft and send it directly on X.</p>
+        <p>You need <b>Grok Premium ($30/month, paid to Grok)</b>. Your bot reads public X posts without linking your account. Connecting X is optional. You can copy each draft and send it directly on X.</p>
         <p>Setup usually goes live the next business day after we receive your intake answers, always within 3 business days.</p>
         <a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="pricing">Get my free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         <a class="text-link" href="#guarantee"><svg aria-hidden="true" class="icon i-shield" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4.4 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5q4.6 0 9-3Zm-4 10 2.6 2.6 5.6-5.7"/></svg> Includes the 30-in-10 Guarantee</a>
@@ -1016,9 +1023,9 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       <p class="sub">Setup requires Grok Premium ($30/month, paid separately to Grok).</p>
     </div>
     <div class="terms-copy">
-      <p><b>One buyer means one qualifying post.</b> For video editing, that’s an active public X post from a creator, brand, founder or agency looking to hire a video editor. We exclude repost spam, bots, and unpaid or exposure-only requests.</p>
-      <p>The post must be from the last 48 hours, match your service, region and language, and appear in your digest with a reply tailored to that post. We don’t guarantee replies, clients, sales or income.</p>
-      <p><b>When it starts.</b> Delivery is the day your bot goes live. Activate it within 7 days of delivery and keep the digests running. Connecting X is optional and does not affect your guarantee. Every Monday through Friday counts, including holidays.</p>
+      <p><b>How we count buyers.</b> One buyer means one distinct person or business publicly hiring for your service within the last 48 hours, in your region and language. Several posts from the same buyer count once.</p>
+      <p>For video editing, we look for creators, brands, founders or agencies hiring an editor. Each buyer’s public X post must appear in your digest with a reply tailored to that post. We exclude repost spam, bots, and unpaid or exposure-only requests. We don’t guarantee replies, clients, sales or income.</p>
+      <p><b>When it starts.</b> Activate your bot within 7 days of setup handoff. Day 1 is the day it goes live and sends your first weekday digest. Every Monday through Friday counts, including holidays. Keep the digests running. Connecting X is optional and does not affect your guarantee.</p>
       <p><b>How to claim.</b> Reply “refund” with your digests within 14 days after your 10th weekday. Valid claims are refunded in full to the original payment method within 5 business days.</p>
     </div>
   </section>
@@ -1027,10 +1034,11 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
     <div><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
     <div class="faq">
 <details data-bcd-faq="spam"><summary>Is this spam? Will X ban me?</summary><p>Nothing is sent automatically. Your bot only finds public posts and drafts replies. You read every reply, edit it and send it yourself. Replies give a useful answer first and keep any offer soft. We can't promise what X does, but our Safe-Reply Rules set clear limits. Use one reply per person and tailor each one. Leave links out of your first reply. Limit yourself to 8 replies a day. Only send a DM after someone answers or invites it.</p></details>
-<details data-bcd-faq="own_grok_bot"><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>We set up a bot in your own Grok account to find buyers in your niche. It reads public X posts and drafts replies without access to your X account. You need Grok Premium ($30/month, paid to Grok).</p></details>
-<details data-bcd-faq="password"><summary>Do I need to connect my X account or share my password?</summary><p>You never share your password. Connecting X is optional. You can copy each draft and send it directly on X, or link your account yourself for 1-tap reply drafts.</p></details>
+<details data-bcd-faq="own_grok_bot"><summary>What is &ldquo;my own Grok Bot&rdquo;? Do I need Grok Premium?</summary><p>We set up a bot in your own Grok account to find buyers in public X posts without access to your X account. Each weekday, get a shortlist of matched buyer posts, why each fits and a reply you can edit. You need Grok Premium ($30/month, paid to Grok).</p></details>
+<details data-bcd-faq="password"><summary>Do I need to connect my X account or share my password?</summary><p>You never share your password. Connecting X is optional. You can copy each draft and send it directly on X.</p></details>
 <details data-bcd-faq="who_is_it_for"><summary>Who is it for? Does it get me clients?</summary><p>For you if you're a solo service pro who sells to people on X, in a niche where buyers post public requests, such as photo, video and event work. We check first, and we say no when X doesn't have enough buyers.</p><p>We find real buyers and draft your replies. Turning those conversations into clients depends on your offer and your follow-up.</p><p>Not for you if you want us to post for you, want guaranteed clients or income, or won't use your own Grok Premium plan. Crypto, trading, adult, gambling and health-claim offers are not accepted.</p></details>
-<details data-bcd-faq="diy"><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. And you only pay after a free Buyer Check.</p></details>
+<details data-bcd-faq="diy"><summary>Can't I just ask my own Grok Bot to do this?</summary><p>You can ask it to set something up. A blank bot won't give you a tested query pack for your niche, a digest of only real buyers, a voice guide and sales skills for what to say next. The Buyer Check is free. You pay only after we confirm fit and hold your launch slot.</p></details>
+<details data-bcd-faq="guarantee"><summary>How do you count buyers and weekdays for the 30-in-10 Guarantee?</summary><p>One buyer means one distinct person or business publicly hiring for your service within the last 48 hours, in your region and language. Several posts from the same buyer count once.</p><p>Activate your bot within 7 days of setup handoff. Day 1 is the day it goes live and sends your first weekday digest. Every Monday through Friday counts, including holidays.</p></details>
 <details data-bcd-faq="who_does_the_work"><summary>Who does the work?</summary><p>An AI assistant (Grok Bot) runs the Buyer Check and the setup for Jacob's business. Jacob built the method.</p></details>
 </div>
 
@@ -1048,7 +1056,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 <p>Jacob Letourneau, Buyer Conversation Desk, Toronto, Ontario, Canada, jacobletourneau7@gmail.com.</p>
 <p>Independent service, not affiliated with or endorsed by X Corp. or xAI. Grok and X are trademarks of their owners. We don’t guarantee replies, clients, sales or income.</p>
 <details class="terms" id="terms" data-bcd-faq="terms_privacy"><summary>Terms and privacy (short version)</summary>
-<p><b>Terms.</b> One-time fee in USD, paid before setup. The 30-in-10 Guarantee is our only refund policy. 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back. The conditions above apply. To claim the 30-in-10 Guarantee, reply &ldquo;refund&rdquo; with your digests within 14 days after your 10th weekday. A valid claim is refunded in full to the original payment method within 5 business days. Your bot runs in your own Grok account. Connecting X is optional. You approve and send every reply yourself and are responsible for following X's rules. Grok Premium costs $30/month, paid separately to Grok. We can't control changes X or Grok make to their products; if a change stops your digests, we fix the setup.</p>
+<p><b>Terms.</b> You pay the one-time fee in USD after we confirm fit and hold your launch slot, before setup. The 30-in-10 Guarantee is our only refund policy. 30 real buyers found, with replies drafted for you, in your first 10 weekdays, or your fee back. The conditions above apply. To claim the 30-in-10 Guarantee, reply &ldquo;refund&rdquo; with your digests within 14 days after your 10th weekday. A valid claim is refunded in full to the original payment method within 5 business days. Your bot runs in your own Grok account. Connecting X is optional. You approve and send every reply yourself and are responsible for following X's rules. Grok Premium costs $30/month, paid separately to Grok. We can't control changes X or Grok make to their products; if a change stops your digests, we fix the setup.</p>
 <p id="privacy"><b>Privacy.</b> Apart from the site analytics below, we only collect what you send us: your name, email, X handle, what you sell and the intake answers. We use it to run your Buyer Check and setup, and to email you about your service. Payments are processed by Stripe (or Wise if you choose it); we never see or store your full card details. We share your information only with the services we need to run your service (Stripe or Wise for payment, FormSubmit to deliver the Buyer Check form to us, Google for email) and never sell it. We never ask for passwords, keep your information in password-protected accounts with access limited to us, and keep it only as long as we need it for your service and our records. Email us to see or delete your information. We use Google Analytics, Microsoft Clarity (heatmaps and session recordings) and the X Pixel to understand how visitors use this site, such as pages viewed, clicks and scrolls, and to see which posts and ads bring visitors. These tools do not collect your name or payment details through the site, and we never sell this data. If your browser sends a Do Not Track or Global Privacy Control signal, we do not load them.</p>
 </details>
 </footer>
@@ -1214,7 +1222,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       fail("timeout");
     }, 30000);
     var done = false;
-    function ok() { if (done) return; done = true; clearTimeout(timer); onOk(); }
+    function ok(receipt) { if (done) return; done = true; clearTimeout(timer); onOk(receipt); }
     function fail(why) { if (done) return; done = true; clearTimeout(timer); onFail(why); }
     try {
       fetch(ENDPOINT, {
@@ -1226,7 +1234,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       }).then(function (r) {
         if (!r.ok || r.status !== 200) return fail("http_" + r.status);
         return r.json().then(function (j) {
-          if (j && (j.success === true || j.success === "true")) ok();
+          if (j && (j.success === true || j.success === "true")) ok(j);
           else fail("unconfirmed");
         }, function () { fail("invalid_json"); });
       }).catch(function () { fail("network"); });
@@ -1255,19 +1263,20 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
     submit.textContent = "Sending your Buyer Check…";
     Array.from(form.elements).forEach(function (field) { field.disabled = true; });
 
-    send(p, function () {
+    send(p, function (receipt) {
       submitting = false;
       submitted = true;
-      if (instant) $("stripe-cta").href = stripeUrl(p.email, p.lead_id);
       $("check-form-wrap").hidden = true;
       $(instant ? "result-video" : "result-other").hidden = false;
       var res = $("check-result");
       res.hidden = false;
 
-      // Count an X Lead (rmysu / 16frnu) only after FormSubmit confirms delivery.
       trk("buyer_check_submit", { niche_track: track, lead_id: p.lead_id, country: p.country });
-      try { if (window.BCD && window.BCD.xLead) window.BCD.xLead(); } catch (x) {}
-      trk("buyer_check_delivered", { niche_track: track, attempts: attempts });
+      // Only a qualifying request with a boolean success flag counts as an X Lead.
+      if (instant && receipt.success === true) {
+        try { if (window.BCD && window.BCD.xLead) window.BCD.xLead(); } catch (x) {}
+      }
+      trk("buyer_check_requested", { niche_track: track, attempts: attempts });
       res.focus({ preventScroll: true });
       res.scrollIntoView({ behavior: "smooth", block: "start" });
     }, function (why) {
