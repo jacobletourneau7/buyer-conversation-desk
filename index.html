@@ -21,7 +21,6 @@
 <!-- Link preview uses the custom domain buyerconvodesk.com. -->
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -3 44 44' fill='none'%3E%3Crect x='-2' y='-3' width='44' height='44' rx='10' fill='%230d081c'/%3E%3Cdefs%3E%3ClinearGradient id='bubble' x1='0' y1='0' x2='.83' y2='1'%3E%3Cstop stop-color='%23e5d6ff'/%3E%3Cstop offset='.56' stop-color='%23b79aff'/%3E%3Cstop offset='1' stop-color='%238666fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M15 25h7a9 9 0 0 0 9-9v-4a9 9 0 0 1 7 9v12.9a1.1 1.1 0 0 1-1.8.8L31 31H21a8.5 8.5 0 0 1-8-6z' fill='%238861ef'/%3E%3Cpath d='M2 13C2 7.5 6.5 3 12 3h6.7A10.4 10.4 0 0 1 29 13.4c0 5.8-4.7 10.5-10.4 10.5H10L3.8 29a1.1 1.1 0 0 1-1.8-.85Z' fill='url(%23bubble)'/%3E%3Cpath d='M9 12.125h13M9 17.625h9' stroke='%2317112c' stroke-linecap='round' stroke-width='2.75'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/inter-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/flow.webp" media="(min-width:950px)">
 <link rel="preload" as="image" href="assets/flow-small.webp" media="(max-width:949px)">
@@ -41,9 +40,9 @@ a,summary,button{-webkit-tap-highlight-color:#b098ff40;touch-action:manipulation
 :focus-visible{outline:3px solid #dacbff;outline-offset:4px}
 ::selection{background:#9a7cf4;color:#0c0913}
 [hidden]{display:none!important}
-img,video{display:block;max-width:100%;height:auto}
+img{display:block;max-width:100%;height:auto}
 .icon{flex:none;display:inline-block;vertical-align:middle}
-.row,.btn,.brand,.nav a,button,.fine,.controls span,.tour,.promise a,.promise strong,.text-link{display:flex;align-items:center}
+.row,.btn,.brand,.nav a,button,.promise a,.promise strong,.text-link{display:flex;align-items:center}
 .wrap{width:min(90%,1184px);margin-inline:auto}
 .wrap>*{min-width:0}
 .sr,.jump:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
@@ -55,7 +54,7 @@ img,video{display:block;max-width:100%;height:auto}
  .btn:hover{transform:translateY(-2px);background:#d5c2ff}
  .btn:hover .icon{transform:translateX(3px)}
  a:not(.btn):hover,button:hover,summary:hover{color:#e0cfff}
- .tour:hover .icon,.promise a:hover .icon{transform:translateY(3px)}
+ .promise a:hover .icon{transform:translateY(3px)}
 }
 .nav{position:relative;z-index:4;border-bottom:1px solid #ffffff17;background:#080911}
 .nav .row{min-height:68px;justify-content:space-between;gap:8px}
@@ -70,13 +69,14 @@ img,video{display:block;max-width:100%;height:auto}
 #menu-toggle{justify-content:center;width:44px;height:44px;margin-right:-10px;flex:none}
 #menu-toggle svg{height:23px;width:23px}
 @media(max-width:700px){
+ .nav .row{min-height:54px}
  .nav .sm{display:none}
  .nav nav.open+.sm{display:flex;position:absolute;right:5%;top:calc(100% + 14px)}
 }
 @media(max-width:380px){.brand{font-size:16px;gap:7px}.brand svg{width:29px}}
 @media(min-width:701px){.nav .sm{margin-left:auto}}
 @media(min-width:990px){
- .nav .row{min-height:82px;gap:24px}
+ .nav .row{min-height:74px;gap:24px}
  .brand{font-size:19px;gap:10px}
  .brand svg{width:37px}
  .nav nav,.nav nav.open{display:flex;position:static;gap:clamp(22px,3vw,44px);padding:0;background:none;border:0;box-shadow:none}
@@ -84,78 +84,46 @@ img,video{display:block;max-width:100%;height:auto}
  .nav .sm{margin:0}
  #menu-toggle{display:none}
 }
-/* The hero and poster reserve their final geometry before media loads. */
+/* Hero */
 .hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 59%,#3a246a4d,transparent 66%)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:url(assets/flow-small.webp) no-repeat center bottom/100% auto;pointer-events:none}
-.intro{display:grid;justify-items:center;padding:clamp(38px,8vw,60px) 0 40px;gap:32px}
-.pitch{width:100%;max-width:605px;text-align:center}
-.audience{display:inline-flex;align-items:center;gap:8px;border-radius:30px;color:#d8caff;font-weight:520;font-size:12px;line-height:1.3;border:1px solid #ad93ff38;padding:7px 13px;background:#ad92ff0f}
-.audience .icon{color:var(--accent);width:16px;height:16px}
+.intro{display:grid;justify-items:center;gap:clamp(20px,5.5vw,28px);padding:clamp(20px,5vw,40px) 0 32px;text-align:center}
+.pitch{max-width:600px}
+.audience{color:#c6b6ef;font-size:14px;font-weight:540;line-height:1.4}
 h1,h2,h3{line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(34px,11.32vw,68px);line-height:1.045;letter-spacing:-.057em;font-weight:720;margin:20px 0 18px}
+h1{font-size:clamp(32px,10.8vw,64px);line-height:1.06;letter-spacing:-.055em;font-weight:720;margin:9px 0 12px}
 .grad{background:linear-gradient(103deg,#d8cbff,#ac8cff 49%,#ce94fb 76%,#f7aadd);background-clip:text;-webkit-background-clip:text;color:transparent}
-h1 .grad{display:block;width:fit-content;margin:auto;padding:0 .05em .13em .01em;margin-bottom:-.13em;white-space:nowrap}
-.lead{font-size:clamp(16px,3.8vw,19px);line-height:1.56;color:#c2c3d5;max-width:515px;text-wrap:pretty;margin:auto}
-.lead strong{color:#f5f3ff;font-weight:580}
-.actions{display:flex;justify-content:center;align-items:center;gap:27px;margin:25px 0 13px}
-.tour,.promise a,.text-link{font-size:15px;font-weight:570;gap:7px;min-height:44px;width:fit-content}
-.tour .icon,.promise a .icon{width:16px;transition:transform .2s}
-.fine{justify-content:center;gap:7px;font-size:clamp(11px,3.4vw,13px);color:#b5b6ca}
-.fine .icon{width:16px;height:16px;color:var(--accent)}
-.player{width:min(100%,510px);position:relative}
-.screen{position:relative;border-radius:22px;border:1px solid transparent;padding:0 4.6%;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(130deg,#b5a9f1b8,#6a6387aa 40%,#8d76c3bb 72%,#d8b4ffde) border-box;box-shadow:0 0 0 5px #c5b5ff0b,0 0 0 6px #b6b6fb19,0 25px 64px #0604139c,0 0 50px #7b5aff38}
-.bar{height:clamp(56px,12vw,68px);gap:9px;font-size:clamp(14px,3.5vw,17px);letter-spacing:-.026em}
-.bar strong{font-weight:630}
-.bar>.icon{color:var(--accent);width:1.28em;height:1.28em}
-.category{color:#b5b5cb;font-size:.82em;letter-spacing:-.01em;border-left:1px solid #ffffff30;padding-left:12px;line-height:1.1;margin-left:3px}
-#motion,.switcher button{width:44px;height:44px;justify-content:center;border-radius:50%;color:#dcdaed}
-#motion{margin:0 -9px 0 auto;position:relative}
-#motion:before{content:"";position:absolute;inset:6px;border:1px solid #ffffff26;border-radius:50%;background:#ffffff06}
-#motion .icon{width:15px;height:15px;stroke-width:3.6}
-#motion .i-play{fill:currentColor;stroke-width:1.5}
-#motion:not(.paused) .i-play,#motion.paused .i-pause{display:none}
-#motion:hover:before,.switcher button:hover{background:#ffffff13}
-.stage{position:relative;aspect-ratio:456/322}
-.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%}
-.stage img{pointer-events:none}
-.stage video{opacity:0}
-.stage.playing img{opacity:0}
-.stage.playing video{opacity:1}
-.controls{min-height:clamp(54px,11vw,65px);justify-content:space-between;gap:4px}
-.controls span{gap:8px;font-size:clamp(12px,3vw,14px);color:#d5d5e9;font-weight:470}
-.controls span .icon{color:#c6b0ff;width:19px}
-.switcher{margin:0 -12px 0 0}
-.dots{display:flex;gap:6px}
-.dots i{border-radius:20px;width:6px;height:6px;background:#4d4d69}
-.dots .current{background:#c6aaff;box-shadow:0 0 8px #ab91ff5c}
-.player figcaption{text-align:center;color:#c1bfd9;font-size:clamp(11px,3vw,13px);line-height:1.4;margin-top:18px}
-@media(max-width:540px){
- .tour{display:none}
- .actions .btn{width:100%;max-width:360px;min-height:53px}
- .lead{line-height:1.48}
- .intro{padding:30px 0 36px;gap:26px}
- h1{margin:17px 0 14px}
- .actions{margin:21px 0 10px}
- .screen{border-radius:18px;padding-inline:3.5%}
- .controls span{gap:6px}
- .category{font-size:11px;padding-left:8px;margin-left:0}
- .player{max-width:440px}
-}
-@media(max-width:360px){.category{display:none}.controls span .icon{display:none}}
-@media(min-width:541px) and (max-width:949px){.hero:before{background-size:100% 70%}.intro{gap:45px}}
+h1 .grad{display:block;width:fit-content;margin:auto}
+.lead{font-size:clamp(16px,3.8vw,19px);line-height:1.45;color:#cdcedf;max-width:510px;text-wrap:balance;margin:auto}
+.hero-sample{overflow:hidden;width:min(100%,520px);text-align:left;border:1px solid #ad94f48c;border-radius:18px;background:linear-gradient(120deg,#1d1c31,#141524 65%);box-shadow:0 0 0 5px #c5b5ff0b,0 18px 50px #06041380,0 0 48px #7b5aff30}
+.hero-sample>div{padding:clamp(14px,3.6vw,24px) clamp(16px,4.5vw,28px)}
+.hero-sample dt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;line-height:1.35;letter-spacing:-.02em}
+.hero-sample dt span{margin-left:auto;font-size:12px;font-weight:440;color:var(--muted);letter-spacing:0}
+.hero-sample dd{font-size:clamp(16px,4.2vw,18px);line-height:1.43;margin-top:7px;text-wrap:balance}
+.hero-reply{border-top:1px solid #c0a4ff3b;background:linear-gradient(115deg,#6e42d83b,#9263ff12)}
+.hero-reply dt{color:#d1bcff}
+.actions{width:min(100%,420px)}
+.actions .btn{width:100%;min-height:54px;font-size:17px}
+.fine{margin-top:9px;color:#c3c3d8;font-size:14px;line-height:1.4}
+.fine span{display:inline-block}
+.promise a,.text-link{font-size:15px;font-weight:570;gap:7px;min-height:44px;width:fit-content}
+.promise a .icon{width:16px;transition:transform .2s}
+@media(min-width:541px) and (max-width:949px){.hero:before{background-size:100% 70%}}
 @media(min-width:950px){
  .hero:before{background-image:url(assets/flow.webp);background-size:max(100%,1240px) 110%;background-position:50% 90%}
- .intro{grid-template-columns:1.1fr 1fr;align-items:center;justify-items:start;gap:4%;padding:clamp(52px,5.8vw,108px) 0 clamp(70px,6.8vw,120px)}
- .pitch{text-align:left}
- .actions .btn{min-width:278px}
- .audience{font-size:13px;padding:8px 15px}
- h1{font-size:clamp(54px,5.72vw,78px);margin:23px 0}
- h1 .grad{margin-inline:0}
- .lead{max-width:502px;margin:0;font-size:clamp(17px,1.49vw,20px)}
- .actions,.fine{justify-content:flex-start}
- .actions{margin:32px 0 16px}
- .player{justify-self:end;width:min(98%,506px)}
- .player figcaption{position:absolute;width:100%;top:100%;margin-top:20px}
+ .intro{grid-template-columns:1.1fr 1fr;gap:28px 4%;text-align:left;justify-items:start;padding:clamp(48px,5vw,88px) 0 clamp(60px,6vw,96px)}
+ .pitch{align-self:end}
+ .audience{font-size:16px}
+ h1{font-size:clamp(50px,5.3vw,70px);margin:16px 0 20px}
+ h1 .grad,.lead{margin:0}
+ .lead{font-size:clamp(17px,1.49vw,20px)}
+ .hero-sample{grid-column:2;grid-row:1 / 3;place-self:center end;border-radius:22px}
+ .hero-sample dt{font-size:17px;gap:10px}
+ .hero-sample dt span{font-size:14px}
+ .hero-sample dd{font-size:clamp(18px,1.55vw,21px);margin-top:12px;line-height:1.5}
+ .actions{width:100%}
+ .actions .btn{width:auto;min-width:278px;min-height:56px}
+ .fine{margin-top:12px}
 }
 .promise{border-block:1px solid var(--rule);background:#100f1d}
 .promise .row{flex-direction:column;text-align:center;padding:24px 0 14px;gap:9px}
@@ -351,20 +319,17 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
  @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
  @keyframes appear{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
  @keyframes float-in{from{transform:translateY(105%)}to{transform:translateY(0)}}
- h1 .grad{animation:appear .65s cubic-bezier(.17,.84,.27,1) both}
  .reveal.seen{animation:rise .55s cubic-bezier(.22,.77,.33,1) both}
  .steps li:nth-child(2).seen,.split .reveal+.reveal.seen{animation-delay:70ms}
  .steps li:nth-child(3).seen{animation-delay:140ms}
  .dock:not([hidden]){animation:float-in .25s ease-out}
  .sd-item[aria-hidden=false],.result:not([hidden]),.nav nav.open{animation:appear .25s ease-out}
- .dots i{transition:transform .18s}
- .dots .current{transform:scale(1.23)}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*:before,*:after{animation:none!important;transition:none!important}
 }
-@media(forced-colors:active){.grad{color:CanvasText}.btn,.screen,.panel{border:1px solid ButtonText}}
+@media(forced-colors:active){.grad{color:CanvasText}.btn,.hero-sample,.panel{border:1px solid ButtonText}}
 </style>
 <noscript><style>#nform>:not(noscript){display:none!important}</style></noscript>
 <!-- The two result links can contain personal data. Emit the existing events with
@@ -764,44 +729,26 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   <div class="hero" data-bcd-section="hero">
     <div class="wrap intro">
       <div class="pitch">
-        <p class="audience"><svg aria-hidden="true" class="icon i-film" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 20 2l1 4L4 9.5ZM4 9.5h17V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM6 5l3 3m3-4 3 3m-4 6 4 2.5-4 2.5Z"/></svg> For video editors &amp; videographers</p>
-        <h1>Your buyers are <span class="grad">already posting.</span></h1>
-        <p class="lead">Every weekday, your own Grok Bot finds <strong>at least 3 real buyers on X</strong> asking for what you sell and drafts a reply for each. You review, edit and send each reply yourself.</p>
-        <div class="actions">
-          <a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="hero">Get my free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="tour" href="#proof">See real posts <svg aria-hidden="true" class="icon i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
-        </div>
-        <p class="fine"><svg aria-hidden="true" class="icon i-checkcircle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0Zm-14 0 2.7 2.7 5.7-5.7"/></svg> Free check. No payment until your niche passes.</p>
+        <p class="audience">Video editors &amp; videographers</p>
+        <h1>See who's looking for a <span class="grad">video editor on X.</span></h1>
+        <p class="lead">Every weekday, get real buyer posts and a reply drafted for each. You review and send.</p>
       </div>
 
-      <figure class="player" aria-label="Explore a sample weekday digest">
-        <div class="screen">
-          <div class="bar row">
-            <svg aria-hidden="true" class="icon i-inbox" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 3-8h12l3 8v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm0 0h5l2 3h4l2-3h5"/></svg> <strong>Sample digest</strong>
-            <span class="category">Video editing</span>
-            <button type="button" id="motion" hidden aria-label="Pause demo"><svg aria-hidden="true" class="icon i-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" class="icon i-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8Z"/></svg></button>
-          </div>
-          <div class="stage">
-            <video id="demo" muted autoplay loop playsinline width="912" height="644" preload="none" poster="assets/hero-poster.webp" aria-hidden="true" disablepictureinpicture>
-            </video>
-            <img id="still" src="assets/hero-poster.webp" width="912" height="644" fetchpriority="high" alt="">
-          </div>
-          <div class="controls row">
-            <span><svg aria-hidden="true" class="icon i-usercheck" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20v-1a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v1m-1-9 2.5 2.5 4.5-5"/></svg> You review and send</span>
-            <div class="switcher row" hidden>
-              <button type="button" aria-label="Previous buyer post" id="previous"><svg aria-hidden="true" class="icon i-left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
-              <div class="dots" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
-              <button type="button" aria-label="Next buyer post" id="next"><svg aria-hidden="true" class="icon i-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-            </div>
-          </div>
+      <dl class="hero-sample">
+        <div>
+          <dt><svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-7-6.1 7H1.6l7.8-8.9L1.2 2h7l4.8 6.4ZM17.7 20h1.9L7.1 3.9H5.2Z"/></svg>Sample Buyer Post <span>Illustrative</span></dt>
+          <dd>“Looking for a freelance video editor for weekly YouTube &amp; podcast clips — ongoing monthly work.”</dd>
         </div>
-        <figcaption>Real posts from X · Example replies · Nothing sent</figcaption>
-        <div class="sr" aria-live="polite" aria-atomic="true" id="description">
-          <p>Post 1 of 3. Need an editor for short form gaming videos. Example reply. Start on the play, not the setup. Keep captions big for sound-off viewing. I edit gaming clips and I’m happy to share a few examples.</p>
-          <p hidden>Post 2 of 3. I need a video editor for short-form content of various niches. Example reply. I’d use faster cuts for entertainment and a steadier pace for educational clips. Which niches are you focused on?</p>
-          <p hidden>Post 3 of 3, excerpt. Looking for video editor. I want to make a highlight reel of my casting moments. Example reply. Open with your best hype moment in the first three seconds, then cut between big plays and your reactions. How long is the finished reel?</p>
+        <div class="hero-reply">
+          <dt><svg aria-hidden="true" class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-7 6 7 6M2 11h12a7 7 0 0 1 7 7v1"/></svg>Drafted Reply</dt>
+          <dd>“How many clips do you need per episode? I'd start each one with the strongest moment so it works even for someone who hasn't seen the full conversation.”</dd>
         </div>
-      </figure>
+      </dl>
+
+      <div class="actions">
+        <a class="btn" href="#niche-check" data-bcd-event="click_buyer_check" data-bcd-cta="hero">Get my free Buyer Check <svg aria-hidden="true" class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <p class="fine">3 fresh buyer posts and tailored reply ideas. <span>Free to check.</span></p>
+      </div>
     </div>
   </div>
 
@@ -1086,9 +1033,6 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
 (function () {
   "use strict";
   const byId = id => document.getElementById(id);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const connection = navigator.connection;
-  const observe = "IntersectionObserver" in window;
 
   const menu = byId("menu"), toggle = byId("menu-toggle");
   function showMenu(open) {
@@ -1130,108 +1074,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
   items[0].parentNode.classList.add("stack");
   showExample(examples.firstElementChild);
 
-  // The visual player never has access to a visitor's X account.
-  const player = document.querySelector(".player");
-  const video = byId("demo"), still = byId("still"), motion = byId("motion");
-  const stage = video.parentElement, dots = document.querySelector(".dots").children;
-  const posts = ["hero", "niches", "highlight"];
-  let index = 0, inView = !observe, ready = document.readyState === "complete";
-  let paused = false, blocked = false, loaded = false, failed = false, requestId = 0;
-  function lowData() {
-    return reduced.matches || (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType)));
-  }
-  function labelMotion() {
-    const stopped = paused || blocked;
-    motion.classList.toggle("paused", stopped);
-    motion.setAttribute("aria-label", stopped ? "Play demo" : "Pause demo");
-    motion.hidden = Boolean(lowData() || failed || !ready);
-  }
-  function clearVideo() {
-    requestId++;
-    stage.classList.remove("playing");
-    if (loaded) {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      loaded = false;
-    }
-  }
-  function update() {
-    labelMotion();
-    if (lowData()) { clearVideo(); return; }
-    if (!ready || !inView || document.hidden || paused || blocked || failed) {
-      requestId++;
-      video.pause();
-      return;
-    }
-    if (!loaded) {
-      loaded = true;
-      video.muted = true;
-      const ext = video.canPlayType("video/mp4; codecs=avc1.42E01E") ? "mp4" : "webm";
-      video.src = "assets/" + posts[index] + "." + ext;
-    }
-    const attempt = ++requestId;
-    const playback = video.play();
-    if (playback) playback.catch(() => {
-      if (attempt !== requestId || !loaded || failed) return;
-      blocked = true;
-      stage.classList.remove("playing");
-      labelMotion();
-    });
-  }
-  video.addEventListener("playing", () => {
-    if (loaded && !lowData() && inView && !document.hidden && !paused) stage.classList.add("playing");
-    else video.pause();
-  });
-  video.addEventListener("error", () => {
-    if (!loaded) return;
-    if (video.src.endsWith(".mp4") && video.canPlayType("video/webm")) {
-      requestId++;
-      video.src = "assets/" + posts[index] + ".webm";
-      blocked = false;
-      update();
-      return;
-    }
-    failed = true;
-    stage.classList.remove("playing");
-    labelMotion();
-  });
-  motion.addEventListener("click", () => {
-    paused = !(paused || blocked);
-    blocked = false;
-    update();
-  });
-  function step(delta) {
-    clearVideo();
-    index = (index + delta + posts.length) % posts.length;
-    failed = false;
-    still.src = video.poster = "assets/" + posts[index] + "-poster.webp";
-    for (let n = 0; n < posts.length; n++) {
-      dots[n].classList.toggle("current", n === index);
-      byId("description").children[n].hidden = n !== index;
-    }
-    update();
-  }
-  document.querySelector(".switcher").hidden = false;
-  byId("previous").addEventListener("click", () => step(-1));
-  byId("next").addEventListener("click", () => step(1));
-  document.addEventListener("visibilitychange", update);
-  if (reduced.addEventListener) reduced.addEventListener("change", update);
-  if (connection && connection.addEventListener) connection.addEventListener("change", update);
-  // Let the poster, typography and backdrop load before decoding video.
-  // Bound the wait in case optional analytics take longer.
-  function start() {
-    if (ready) return;
-    ready = true;
-    update();
-  }
-  window.addEventListener("load", start, { once:true });
-  setTimeout(start, 2200);
-  if (observe) {
-    new IntersectionObserver(entries => {
-      inView = entries[entries.length - 1].isIntersecting;
-      update();
-    }).observe(player);
+  if ("IntersectionObserver" in window) {
     const once = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -1251,7 +1094,7 @@ select{appearance:none;-webkit-appearance:none;background:#0a0b15 url("data:imag
       dock.hidden = visible.size > 0;
     }, {rootMargin:"64px 0px"});
     document.querySelectorAll(".hero,#niche-check,.closing,.bottom").forEach(el => watched.observe(el));
-  } else update();
+  }
 })();
 </script>
 <script>
