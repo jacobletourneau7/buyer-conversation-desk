@@ -1,13 +1,13 @@
 # Buyer Conversation Desk
 
-> Buyer Conversation Desk helps freelance video editors and videographers find buyers on X. Every weekday, your Grok Bot sends a shortlist of matched buyer posts, why each fits and a reply you can edit. You review, edit and send each reply yourself.
+> Buyer Conversation Desk helps freelance video editors and videographers find public requests on X. Your weekday digest explains why each request fits and includes a reply you can edit.
 
-Start with a free Buyer Check to see real buyers for your niche on X. You only pay after we confirm fit and hold your launch slot. Requests received 9 AM to 9 PM ET get a response within an hour; requests outside those hours get results by 10 AM ET.
+Your free Buyer Check includes 3 public requests, why each fits and a reply you can edit. You only pay after we confirm fit and hold your launch slot. Requests received 9 AM to 9 PM ET get a response within an hour; requests outside those hours get results by 10 AM ET.
 
 ## Setup and pricing
 
 - The one-time founding setup costs $197 USD for the first 25 clients, then $297 USD.
-- You need Grok Premium ($30/month, paid to Grok). Connecting your X account is optional: your bot reads public X posts without it, and you copy each draft and send it on X yourself.
+- You need Grok Premium ($30/month, paid to Grok). Connecting your X account is optional. The search uses publicly available posts. You review and send every reply yourself.
 - You pay only after we confirm fit and hold your launch slot. There is no public checkout.
 
 ## 30-in-10 Guarantee
